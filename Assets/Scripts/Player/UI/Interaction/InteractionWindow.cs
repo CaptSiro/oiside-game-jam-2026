@@ -52,6 +52,7 @@ namespace Player.UI.Interaction
             EntityAnimationIndex = 0;
             currentEntity = entity;
             displayImage.sprite = entity.sprites[0];
+            displayImage.rectTransform.sizeDelta = entity.sprites[0].rect.size * 16;
             entitySprites = entity.sprites;
 
             writeCoroutine = StartCoroutine(WriteDialog(entity.initialLine));
