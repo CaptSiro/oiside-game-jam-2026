@@ -16,7 +16,7 @@ namespace Environment.Interactable
     {
         [SerializeField] private EntitySO entity;
         [SerializeField] private SpriteRenderer spriteRenderer;
-        [SerializeField] private Collider2D collider;
+        [SerializeField] private Collider2D collider, combatCollider;
         
         public EntitySO Entity => entity;
         private int EntityAnimationIndex = 0;
@@ -61,6 +61,11 @@ namespace Environment.Interactable
             collider.enabled = false;
         }
 
+        public void MakeColliderMatchSprite()
+        {
+            ((BoxCollider2D)collider).size = new Vector2(spriteRenderer.bounds.size.x, spriteRenderer.bounds.size.y);
+        }
+
         public void ColliderToTrigger()
         {
             collider.isTrigger = true;
@@ -69,7 +74,8 @@ namespace Environment.Interactable
         public void StartCombat(PlayerMainScript playerRef)
         {
             EntityCombatScript ECS = transform.AddComponent<EntityCombatScript>();
-            ECS.StartCombat(entity, playerRef);
+            ECS.StartCombat(entity, playerRef, this);
+            combatCollider.enabled = true;
         }
     }
 }

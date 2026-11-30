@@ -47,7 +47,7 @@ MonoBehaviour:
       resource: []
       parameter: 0
       text: 
-  health: 20
+  health: 100
   delayBetweenAttacks: 1
   attacks:
   - rid: 8377075031280451681
@@ -65,7 +65,7 @@ MonoBehaviour:
       type: {class: EntitySO/ChargeAttack, ns: ScriptableObjects, asm: Assembly-CSharp}
       data:
         speed: 7
-        damage: 0
+        damage: 20
         numberOfBounces: 0
         maxDistance: -1
         isGuided: 0

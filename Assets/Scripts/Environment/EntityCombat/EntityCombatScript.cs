@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Environment.Interactable;
 using Player;
 using Player.UI;
 using ScriptableObjects;
@@ -20,18 +21,33 @@ namespace Environment.EntityCombat
         
         private bool isCharging = false;
         private EntitySO.ChargeAttack currentChargeAttack;
+        private UIController uIController;
+        private float currentHP;
 
 
-        public void StartCombat(EntitySO e, PlayerMainScript player)
+        public void StartCombat(EntitySO e, PlayerMainScript player, EntityInteraction entityInteraction)
         {
             projectilePrefab = Resources.Load<Projectile>("Combat/ProjectilePrefab");
             entity = e;
             playerRef = player;
-            playerRef.GetScript<UIController>().SetUpHealthBar(entity);
-            playerRef.GetScript<PlayerHealthBar>().ResetHealth();
+            playerRef.StartCombat(entity);
+            uIController = playerRef.GetScript<UIController>();
+            gameObject.layer = LayerMask.NameToLayer("Default");
+            entityInteraction.MakeColliderMatchSprite();
             
+            currentHP = entity.health;
             
             StartCoroutine(CombatCoroutine());
+        }
+
+        public void TakeDamage(float damage)
+        {
+            currentHP -= damage;
+            uIController.UpdateHealthBar(damage, false);
+            if (currentHP <= 0)
+            {
+                Destroy(gameObject);
+            }
         }
 
         private IEnumerator CombatCoroutine()
@@ -145,6 +161,7 @@ namespace Environment.EntityCombat
                 rb2d.gravityScale = 0f;
             }
 
+            currentChargeAttack = attack;
             yield return new WaitForSeconds(0.5f);
             
             rb2d.constraints = RigidbodyConstraints2D.FreezeRotation;
@@ -170,16 +187,17 @@ namespace Environment.EntityCombat
         {
             if(!isCharging)return;
             
-            if (collision.gameObject.layer != LayerMask.NameToLayer("Player"))
-            {
-                isCharging = false;
-                rb2d.linearVelocity = Vector2.zero;
-                rb2d.constraints = RigidbodyConstraints2D.FreezeAll;
-            }
-            else
-            {
-                playerRef.GetScript<PlayerHealthBar>().TakeDamage(currentChargeAttack.damage);
-            }
+            playerRef.GetScript<PlayerHealthBar>().TakeDamage(currentChargeAttack.damage);
+            
+        }
+
+        private void OnCollisionEnter2D(Collision2D other)
+        {
+            if(!isCharging)return;
+            
+            isCharging = false;
+            rb2d.linearVelocity = Vector2.zero;
+            rb2d.constraints = RigidbodyConstraints2D.FreezeAll;
         }
 
         #endregion

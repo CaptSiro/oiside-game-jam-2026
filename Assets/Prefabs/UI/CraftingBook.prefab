@@ -1249,6 +1249,18 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 47f12618b9f75bd43aa5ec916ab87f0f, type: 2}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 381284536157541933, guid: 47f12618b9f75bd43aa5ec916ab87f0f, type: 2}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9126863420651608586, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
       propertyPath: m_Name
       value: Input2
@@ -1390,6 +1402,18 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 47f12618b9f75bd43aa5ec916ab87f0f, type: 2}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 381284536157541933, guid: 47f12618b9f75bd43aa5ec916ab87f0f, type: 2}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9126863420651608586, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
       propertyPath: m_Name
       value: Input1
@@ -1509,6 +1533,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2257095779455674146, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
       propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 47f12618b9f75bd43aa5ec916ab87f0f, type: 2}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 381284536157541933, guid: 47f12618b9f75bd43aa5ec916ab87f0f, type: 2}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9126863420651608586, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}

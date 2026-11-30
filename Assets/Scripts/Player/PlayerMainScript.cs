@@ -1,4 +1,6 @@
 using System;
+using Player.UI;
+using ScriptableObjects;
 using UnityEngine;
 
 namespace Player
@@ -50,6 +52,13 @@ namespace Player
         public Rigidbody2D GetRigidbody()
         {
             return rb;
+        }
+
+
+        public void StartCombat(EntitySO entity)
+        {
+            GetScript<UIController>().SetUpHealthBar(entity);
+            GetScript<PlayerHealthBar>().ResetHealth();
         }
     }
 }
