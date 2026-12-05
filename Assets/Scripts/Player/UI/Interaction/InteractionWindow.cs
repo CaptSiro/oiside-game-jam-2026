@@ -54,6 +54,7 @@ namespace Player.UI.Interaction
             displayImage.sprite = entity.sprites[0];
             displayImage.rectTransform.sizeDelta = entity.sprites[0].rect.size * 16;
             entitySprites = entity.sprites;
+            leaveButton.SetActive(true);
 
             writeCoroutine = StartCoroutine(WriteDialog(entity.initialLine));
 
@@ -160,6 +161,10 @@ namespace Player.UI.Interaction
                     }
                     writeCoroutine = StartCoroutine(WriteDialog(actions.text));
                     break;
+                
+                case EntitySO.ActionType.CustomEvent:
+                        EntityCustomEventHandler.Instance.TriggerCustomEvent((CustomEventType)actions.resource[0]);
+                    break;
                     
             }
         }
@@ -229,6 +234,8 @@ namespace Player.UI.Interaction
             {
                 StopCoroutine(writeCoroutine);
             }
+
+            leaveButton.SetActive(false);
             yield return WriteDialog(text);
             yield return new WaitForSeconds(1f);
             uIController.CloseWindow(1);

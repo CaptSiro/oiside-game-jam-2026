@@ -1250,9 +1250,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_fontSize
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 47f12618b9f75bd43aa5ec916ab87f0f, type: 2}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
       propertyPath: m_sharedMaterial
       value: 
@@ -1403,9 +1411,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_fontSize
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 47f12618b9f75bd43aa5ec916ab87f0f, type: 2}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
       propertyPath: m_sharedMaterial
       value: 
@@ -1536,9 +1552,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_fontSize
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 47f12618b9f75bd43aa5ec916ab87f0f, type: 2}
+    - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 6357270694792062479, guid: 43d56d75efaa5dc41b46b73bd74e75a9, type: 3}
       propertyPath: m_sharedMaterial
       value: 

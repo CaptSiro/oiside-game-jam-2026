@@ -20,6 +20,7 @@ namespace Environment.Interactable
         
         public EntitySO Entity => entity;
         private int EntityAnimationIndex = 0;
+        private Coroutine animationCoroutine;
 
         private void Awake()
         {
@@ -29,26 +30,25 @@ namespace Environment.Interactable
                 spriteRenderer.sprite = entity.sprites[0];
                 if (entity.sprites.Length > 1)
                 {
-                    StartCoroutine(AnimateEntity());
+                    animationCoroutine = StartCoroutine(SpriteAnimator.AnimateEntity(spriteRenderer, entity.sprites));
                 }
             }
 
         }
 
-        private IEnumerator AnimateEntity()
-        {
-            while (gameObject.activeSelf)
-            {
-                spriteRenderer.sprite = entity.sprites[EntityAnimationIndex % entity.sprites.Length];
-                yield return new WaitForSeconds(0.125f);
-                EntityAnimationIndex++;
-            }
-        }
+
 
         public void UpdateSprites(Sprite[] sprites)
         {
-            entity.sprites = sprites;
-            spriteRenderer.sprite = entity.sprites[0];
+            if(animationCoroutine != null) StopCoroutine(animationCoroutine);
+            if (sprites.Length > 1)
+            {
+                animationCoroutine = StartCoroutine(SpriteAnimator.AnimateEntity(spriteRenderer, sprites));
+            }
+            else
+            {
+                spriteRenderer.sprite = sprites[0];
+            }
         }
 
         public void UpdateName(string newName)

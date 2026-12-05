@@ -46,6 +46,7 @@ namespace Environment.EntityCombat
             uIController.UpdateHealthBar(damage, false);
             if (currentHP <= 0)
             {
+                playerRef.EndCombat();
                 Destroy(gameObject);
             }
         }
@@ -130,7 +131,7 @@ namespace Environment.EntityCombat
 
                 Vector2 spawnPosition = PositionFromAngle(angle, new Vector2(transform.position.x, transform.position.y));
 
-                Projectile p = Instantiate(projectilePrefab, spawnPosition, Quaternion.Euler(0, 0, angle - 90f));
+                Projectile p = Instantiate(projectilePrefab, spawnPosition, Quaternion.Euler(0, 0, angle));
                 p.Setup(attack.projectile, playerRef);
             }
         }

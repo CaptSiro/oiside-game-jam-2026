@@ -11,6 +11,12 @@ namespace Player
             
         private float Health;
         private UIController uiController;
+        private bool takesDamage = false;
+
+        public void DisableHealthBar()
+        {
+            takesDamage = false;
+        }
 
         private void Awake()
         {
@@ -32,6 +38,7 @@ namespace Player
         public void ResetHealth()
         {
             Health = MaxHealth;
+            takesDamage = true;
             uiController.SetUpPlayerHealthBar(MaxHealth);
         }
         

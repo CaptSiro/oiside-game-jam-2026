@@ -87,6 +87,18 @@ namespace Player.UI
             healthBar.SetUpHealthBar(entity);
         }
 
+        public void HideHealthBar(bool player)
+        {
+            if (player)
+            {
+                playerHealthBar.gameObject.SetActive(false);
+            }
+            else
+            {
+                healthBar.gameObject.SetActive(false);
+            }
+        }
+
         public void SetUpPlayerHealthBar(float maxHealth)
         {
             playerHealthBar.SetUpHealthBar(maxHealth);

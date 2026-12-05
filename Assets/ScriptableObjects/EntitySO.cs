@@ -21,6 +21,7 @@ namespace ScriptableObjects
             TurnOffCollider,
             StartCombat,
             SayLine,
+            CustomEvent,
         }
 
         /// <summary>

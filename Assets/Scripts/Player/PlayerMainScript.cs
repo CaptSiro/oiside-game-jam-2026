@@ -60,5 +60,12 @@ namespace Player
             GetScript<UIController>().SetUpHealthBar(entity);
             GetScript<PlayerHealthBar>().ResetHealth();
         }
+
+        public void EndCombat()
+        {
+            GetScript<UIController>().HideHealthBar(true);
+            GetScript<UIController>().HideHealthBar(false);
+            GetScript<PlayerHealthBar>().DisableHealthBar();
+        }
     }
 }

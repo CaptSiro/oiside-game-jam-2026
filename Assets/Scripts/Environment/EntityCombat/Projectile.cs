@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using Player;
 using ScriptableObjects.EntityProjectiles;
 using UnityEngine;
@@ -18,10 +20,21 @@ namespace Environment.EntityCombat
             projectileSO = proj;
             playerRef = player;
             
-            spriteRenderer.sprite = proj.image;
+            
+            if (projectileSO.image.Length > 1)
+            {
+                StartCoroutine(SpriteAnimator.AnimateEntity(spriteRenderer, projectileSO.image));
+            }
+            else
+            {
+                spriteRenderer.sprite = proj.image[0];
+            }
             collider.size = spriteRenderer.sprite.bounds.size;
-            rigidbody2D.linearVelocity = proj.speed * transform.up;
+            rigidbody2D.linearVelocity = proj.speed * transform.right;
+
         }
+        
+        
 
         public void OnCollisionEnter2D(Collision2D collision)
         {
