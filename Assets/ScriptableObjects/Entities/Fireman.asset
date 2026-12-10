@@ -16,7 +16,7 @@ MonoBehaviour:
   sprites:
   - {fileID: 4177165091594156555, guid: bf113662d9251304bb5012f545fcf0d5, type: 3}
   - {fileID: -7691673812401212505, guid: bf113662d9251304bb5012f545fcf0d5, type: 3}
-  initialLine: you/Are you okay, i will help you right away./$/. . .
+  initialLine: $/Are you okay, i will help you right away./you/...I think that's my line?/$/. . . my line . . .
   itemActions: []
   categoryActions:
   - itemCategory: 1
@@ -40,4 +40,37 @@ MonoBehaviour:
     - actionType: 5
       resource: []
       parameter: 0
-      text: You thoght you were strong.
+      text: 
+  health: 200
+  delayBetweenAttacks: 0.5
+  attacks:
+  - rid: 199387759150628864
+  - rid: 199387882765156352
+  - rid: 199387882765156462
+  references:
+    version: 2
+    RefIds:
+    - rid: 199387759150628864
+      type: {class: EntitySO/ChargeAttack, ns: ScriptableObjects, asm: Assembly-CSharp}
+      data:
+        speed: 7.5
+        damage: 10
+        numberOfBounces: 0
+        maxDistance: -1
+        isGuided: 0
+        objectInTrail: {fileID: 0}
+    - rid: 199387882765156352
+      type: {class: EntitySO/ChargeAttack, ns: ScriptableObjects, asm: Assembly-CSharp}
+      data:
+        speed: 7.5
+        damage: 10
+        numberOfBounces: 0
+        maxDistance: -1
+        isGuided: 0
+        objectInTrail: {fileID: 7129144252887851031, guid: e7bc170deece4ff42a46cb546ee617db, type: 3}
+    - rid: 199387882765156462
+      type: {class: EntitySO/ProjectileAttack, ns: ScriptableObjects, asm: Assembly-CSharp}
+      data:
+        projectile: {fileID: 11400000, guid: 1e31186cc8ce7914597c228858340bd5, type: 2}
+        type: 2
+        amount: 8

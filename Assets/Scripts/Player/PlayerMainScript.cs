@@ -1,4 +1,5 @@
 using System;
+using Environment.Interactable;
 using Player.UI;
 using ScriptableObjects;
 using UnityEngine;
@@ -59,6 +60,7 @@ namespace Player
         {
             GetScript<UIController>().SetUpHealthBar(entity);
             GetScript<PlayerHealthBar>().ResetHealth();
+            GetScript<Interactions>().SetInteractionAvailability(false, Interactable.InteractableTypeEnum.NPC);
         }
 
         public void EndCombat()
@@ -66,6 +68,7 @@ namespace Player
             GetScript<UIController>().HideHealthBar(true);
             GetScript<UIController>().HideHealthBar(false);
             GetScript<PlayerHealthBar>().DisableHealthBar();
+            GetScript<Interactions>().SetInteractionAvailability(true, Interactable.InteractableTypeEnum.NPC);
         }
     }
 }

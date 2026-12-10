@@ -20,10 +20,18 @@ namespace Player
         private Interactable interactionObject;
         private bool hasBook = false;
 
+        private bool[] disabledInteractions = new bool[Enum.GetNames(typeof(Interactable.InteractableTypeEnum)).Length];
+
+        public void SetInteractionAvailability(bool availability, Interactable.InteractableTypeEnum type)
+        {
+            disabledInteractions[(int)type] = availability;
+        }
+        
         private void Awake()
         {
             crafting = playerRef.GetComponent<Crafting>();
             uiController = playerRef.GetScript<UIController>();
+            
         }
 
         public void OnCollisionEnter2D(Collision2D other)
@@ -51,7 +59,7 @@ namespace Player
             if (interactable.layer == LayerMask.NameToLayer("Interactable"))
             {
                 interactionObject = interactable.gameObject.GetComponent<Interactable>();
-                if (hasBook || interactionObject.InteractableType == Interactable.InteractableTypeEnum.BookPickUp)
+                if ((hasBook || interactionObject.InteractableType == Interactable.InteractableTypeEnum.BookPickUp) && !disabledInteractions[(int)interactionObject.InteractableType])
                 {
                     interactionKeyBind.SetActive(true);
                 }

@@ -10,5 +10,7 @@ namespace ScriptableObjects.EntityProjectiles
         public float speed;
         
         public bool isGuided;
+        
+        public bool defaultRotation;
     }
 }

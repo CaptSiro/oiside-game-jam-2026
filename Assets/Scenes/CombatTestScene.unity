@@ -3954,6 +3954,7 @@ GameObject:
   - component: {fileID: 877396283}
   - component: {fileID: 877396282}
   - component: {fileID: 877396284}
+  - component: {fileID: 877396285}
   m_Layer: 0
   m_Name: World
   m_TagString: Untagged
@@ -4055,6 +4056,19 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 826ce3e941453e2448acd2296f90b927, type: 3}
     volume: 1
   sourcePrefab: {fileID: 7653254354876324631, guid: 73bf6751b5ddf8d429bda491ef079857, type: 3}
+--- !u!114 &877396285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 877396281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c37b229f7c5ae804897b059a4fc8066c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Environment.Interactable.EntityCustomEventHandler
+  events: []
 --- !u!1 &901170543
 GameObject:
   m_ObjectHideFlags: 0
@@ -4396,11 +4410,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 512410367988075441, guid: b6e126383312e8040a68dfd839102ce3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.827
+      value: -0.6
       objectReference: {fileID: 0}
     - target: {fileID: 512410367988075441, guid: b6e126383312e8040a68dfd839102ce3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.566
+      value: 2.53
       objectReference: {fileID: 0}
     - target: {fileID: 512410367988075441, guid: b6e126383312e8040a68dfd839102ce3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4438,6 +4452,10 @@ PrefabInstance:
       propertyPath: entity
       value: 
       objectReference: {fileID: 11400000, guid: 9e51fd6faaa984f498d7c95f952bc9d7, type: 2}
+    - target: {fileID: 3085883577669104043, guid: b6e126383312e8040a68dfd839102ce3, type: 3}
+      propertyPath: interactableType
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8165773254878270307, guid: b6e126383312e8040a68dfd839102ce3, type: 3}
       propertyPath: m_Name
       value: Entity (1)
