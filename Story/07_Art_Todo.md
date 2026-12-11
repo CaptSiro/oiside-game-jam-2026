@@ -31,15 +31,15 @@ The art that's still missing, in the order to draw it.
 - [ ] 10. ⚪ **Bulkhead door** ← recolour of `Door.png`
 
 ### Level 2: Generator room
-- [ ] 11. 🔴 **Steam generator** (off/on) ← tunnel tileset
+- [x] 11. 🔴 **Steam generator** (off/on) ← tunnel tileset
 
 ### Level 3: Flooded lift shaft
-- [ ] 12. 🔴 **Flooded water tiles** (live/sparking and safe) ← tunnel tileset
-- [ ] 13. 🔴 **Fusebox** (sparking/fixed) ← recolour of `Computer.png`
-- [ ] 14. 🔴 **Lift cage** (down/up)
-- [ ] 15. 🔴 **Mirek idle** (the base for every other Mirek sprite)
-- [ ] 16. 🟡 **Mirek walk** (follower) ← Mirek idle
-- [ ] 17. 🟡 **Mirek scared** ← Mirek idle
+- [x] 12. 🔴 **Flooded water tiles** (live/sparking and safe) ← tunnel tileset
+- [x] 13. 🔴 **Fusebox** (sparking/fixed) ← recolour of `Computer.png`
+- [x] 14. 🔴 **Lift cage** (down/up)
+- [x] 15. 🔴 **Mirek idle** (the base for every other Mirek sprite)
+- [x] 16. 🟡 **Mirek walk** (follower) ← Mirek idle
+- [x] 17. 🟡 **Mirek scared** ← Mirek idle
 
 ### Level 4: Mirek's booth (optional room)
 - [ ] 18. ⚪ **Radio** (also used for "Kid? . . . Kid?" when you leave him behind)
