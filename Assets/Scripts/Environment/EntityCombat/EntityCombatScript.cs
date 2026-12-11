@@ -131,8 +131,8 @@ namespace Environment.EntityCombat
 
                 Vector2 spawnPosition = PositionFromAngle(angle, new Vector2(transform.position.x, transform.position.y));
 
-                Projectile p = Instantiate(projectilePrefab, spawnPosition, Quaternion.Euler(0, 0, angle));
-                p.Setup(attack.projectile, playerRef);
+                Projectile p = Instantiate(projectilePrefab, spawnPosition, attack.projectile.defaultRotation ? Quaternion.identity : Quaternion.Euler(0, 0, angle));
+                p.Setup(attack.projectile, playerRef, spawnPosition - new Vector2(transform.position.x, transform.position.y));
             }
         }
 
@@ -144,8 +144,8 @@ namespace Environment.EntityCombat
             {
                 Vector2 spawnPosition = PositionFromAngle(angleStep * i, new Vector2(transform.position.x, transform.position.y));
                 
-                Projectile p = Instantiate(projectilePrefab, spawnPosition, Quaternion.Euler(0, 0, (angleStep * i) - 90f));
-                p.Setup(attack.projectile, playerRef);
+                Projectile p = Instantiate(projectilePrefab, spawnPosition, attack.projectile.defaultRotation ? Quaternion.identity :Quaternion.Euler(0, 0, (angleStep * i) - 90f));
+                p.Setup(attack.projectile, playerRef, spawnPosition - new Vector2(transform.position.x, transform.position.y));
             }
         }
         
@@ -170,6 +170,11 @@ namespace Environment.EntityCombat
             rb2d.linearVelocity = direction.normalized * attack.speed;
             isCharging = true;
 
+            if (attack.objectInTrail != null)
+            {
+                StartCoroutine(SpawnTrail(attack.objectInTrail, attack.speed));
+            }
+            
             if (attack.maxDistance > 0)
             {
                 yield return new WaitForSeconds(attack.maxDistance / attack.speed);
@@ -186,7 +191,8 @@ namespace Environment.EntityCombat
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if(!isCharging)return;
+            if(!isCharging || collision.gameObject.layer != LayerMask.NameToLayer("Player"))return;
+            
             
             playerRef.GetScript<PlayerHealthBar>().TakeDamage(currentChargeAttack.damage);
             
@@ -194,11 +200,33 @@ namespace Environment.EntityCombat
 
         private void OnCollisionEnter2D(Collision2D other)
         {
+            CancelCharge();
+        }
+
+        private void OnCollisionStay2D(Collision2D other)
+        {
+            CancelCharge();
+        }
+
+        private void CancelCharge()
+        {
             if(!isCharging)return;
             
             isCharging = false;
             rb2d.linearVelocity = Vector2.zero;
             rb2d.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+
+        private IEnumerator SpawnTrail(GameObject trailPrefab, float speed)
+        {
+            float delay = 1f/speed;
+            while (isCharging)
+            {
+                Vector3 lastPosition = transform.position;
+                yield return new WaitForSeconds(delay);
+                if(Vector3.Distance(lastPosition, transform.position) >= speed * delay - 0.1f)
+                    Instantiate(trailPrefab, lastPosition, Quaternion.identity);
+            }
         }
 
         #endregion

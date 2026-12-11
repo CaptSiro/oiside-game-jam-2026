@@ -15,7 +15,7 @@ namespace Environment.EntityCombat
         private ProjectileSO projectileSO;
         private PlayerMainScript playerRef;
 
-        public void Setup(ProjectileSO proj, PlayerMainScript player)
+        public void Setup(ProjectileSO proj, PlayerMainScript player, Vector2 direction)
         {
             projectileSO = proj;
             playerRef = player;
@@ -30,7 +30,7 @@ namespace Environment.EntityCombat
                 spriteRenderer.sprite = proj.image[0];
             }
             collider.size = spriteRenderer.sprite.bounds.size;
-            rigidbody2D.linearVelocity = proj.speed * transform.right;
+            rigidbody2D.linearVelocity = proj.speed * direction;
 
         }
         

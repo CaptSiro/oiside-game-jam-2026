@@ -27,12 +27,27 @@ namespace Environment.EntityCombat
             EntityCombatScript entityCombatScript = other.transform.GetComponent<EntityCombatScript>();
             if (entityCombatScript != null)
             {
-                Debug.Log("entity take damage");
                 entityCombatScript.TakeDamage(damageScalesWithSpeed ? damage * other.relativeVelocity.magnitude : damage);
             }
-            else
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other.gameObject.layer == LayerMask.NameToLayer("Player"))
+            {   
+                if (playerHealthBar == null)
+                {
+                    PlayerMainScript playerRef = other.gameObject.GetComponent<PlayerMainScript>();
+                    playerHealthBar = playerRef.GetScript<PlayerHealthBar>();
+                }
+                playerHealthBar.TakeDamage(damage);
+                return;
+            }
+
+            EntityCombatScript entityCombatScript = other.transform.GetComponent<EntityCombatScript>();
+            if (entityCombatScript != null)
             {
-                Debug.Log(other.gameObject.name + " has no entity combat script");
+                entityCombatScript.TakeDamage(damage);
             }
         }
     }

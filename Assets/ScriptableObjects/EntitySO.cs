@@ -83,6 +83,7 @@ namespace ScriptableObjects
             public int numberOfBounces = 0;
             public float maxDistance = -1;
             public bool isGuided;
+            public GameObject objectInTrail;
             public override IEnumerator Execute(EntityCombatScript combatScript)
             {
                 yield return combatScript.StartChargeAttack(this);
