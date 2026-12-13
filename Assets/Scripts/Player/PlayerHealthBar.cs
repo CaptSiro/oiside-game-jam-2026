@@ -25,6 +25,7 @@ namespace Player
 
         public void TakeDamage(float damage)
         {
+            if(!takesDamage) return;
             Health -= damage;
             uiController.UpdateHealthBar(damage, true);
             
