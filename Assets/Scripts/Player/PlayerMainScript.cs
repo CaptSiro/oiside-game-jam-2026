@@ -1,7 +1,8 @@
-using System;
 using Environment.Interactable;
+using GameAudio;
 using Player.UI;
 using ScriptableObjects;
+using System;
 using UnityEngine;
 
 namespace Player
@@ -61,6 +62,14 @@ namespace Player
             GetScript<UIController>().SetUpHealthBar(entity);
             GetScript<PlayerHealthBar>().ResetHealth();
             GetScript<Interactions>().SetInteractionAvailability(false, Interactable.InteractableTypeEnum.NPC);
+
+            if (MusicController.Instance != null)
+            {
+                if (entity.combatMusic != null)
+                    MusicController.Instance.PlayScriptedMusic(entity.combatMusic);
+                else
+                    MusicController.Instance.PlayDefaultCombatMusic();
+            }
         }
 
         public void EndCombat()
@@ -69,6 +78,11 @@ namespace Player
             GetScript<UIController>().HideHealthBar(false);
             GetScript<PlayerHealthBar>().DisableHealthBar();
             GetScript<Interactions>().SetInteractionAvailability(true, Interactable.InteractableTypeEnum.NPC);
+
+            if (MusicController.Instance != null)
+            {
+                MusicController.Instance.StopScriptedMusic();
+            }
         }
     }
 }

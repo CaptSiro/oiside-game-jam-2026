@@ -8,6 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using GameAudio;
 
 namespace Player.UI.Interaction
 {
@@ -219,6 +220,11 @@ namespace Player.UI.Interaction
         /// </summary>
         private IEnumerator KillPlayerCoroutine(string text)
         {
+            if (MusicController.Instance != null)
+            {
+                MusicController.Instance.FadeOutMusic(3f);
+            }
+
             StartCoroutine(AnimateEntity(playerImage, killedPlayerSprites));
             yield return new WaitForSeconds(3f);
             restartButton.gameObject.SetActive(true);
