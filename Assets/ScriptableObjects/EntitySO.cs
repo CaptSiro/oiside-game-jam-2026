@@ -12,6 +12,8 @@ namespace ScriptableObjects
     [CreateAssetMenu(fileName = "Entity", menuName = "Scriptable Objects/EntitySO")]
     public class EntitySO : ScriptableObject
     {
+        public MusicTrackSO combatMusic;
+
         public enum ActionType
         {
             Destroy,
