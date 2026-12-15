@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf311786c0a6924478b15c79d5cefbc6, type: 3}
   m_Name: Gabi
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.EntitySO
+  combatMusic: {fileID: 0}
   entityName: Gabi
   sprites:
-  - {fileID: 21300000, guid: 3cddc895542900541907ae95b7c4a688, type: 3}
-  initialLine: you/Gabi what, what are you reaching for?/$/. . .
+  - {fileID: 4805516253931563445, guid: 3cddc895542900541907ae95b7c4a688, type: 3}
+  initialLine: you/Gabi what, what are you reaching for?/$/. . . shiny . . . mine . . ./you/Gabi, it's me. From . . . from the lab?/$/. . . yes . . . from the lab . . .
   itemActions:
   - itemSO: {fileID: 11400000, guid: 8a801fbe81d6f4e4db588597ee4908fa, type: 2}
     actions:
@@ -24,10 +25,46 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 8c012ba2595a4734281ca37a4df07239, type: 2}
       parameter: 0
       text: 
+  - itemSO: {fileID: 11400000, guid: d2bb20879d1688148869558c7a178cd7, type: 2}
+    actions:
+    - actionType: 6
+      resource: []
+      parameter: 0
+      text: $/. . . more . . .
   categoryActions:
   - itemCategory: 3
     actions:
     - actionType: 5
       resource: []
       parameter: 0
-      text: Gabi did you like Eren.
+      text: 
+  health: 20
+  delayBetweenAttacks: 1
+  attacksLimit: 15
+  attacks:
+  - rid: 199387969102544985
+  - rid: 199387969102544987
+  - rid: 199387986262229097
+  startCombatEvent: {fileID: 11400000, guid: 2976a47a45dfc6041a55d8820a32c480, type: 2}
+  endCombatEvent: {fileID: 11400000, guid: 75b14345597cead4a99dfa3af4778bf2, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: 199387969102544985
+      type: {class: EntitySO/ProjectileAttack, ns: ScriptableObjects, asm: Assembly-CSharp}
+      data:
+        projectile: {fileID: 11400000, guid: b6873b7d876855f429a7262bb8a43839, type: 2}
+        type: 1
+        amount: 3
+    - rid: 199387969102544987
+      type: {class: EntitySO/ProjectileAttack, ns: ScriptableObjects, asm: Assembly-CSharp}
+      data:
+        projectile: {fileID: 11400000, guid: b6873b7d876855f429a7262bb8a43839, type: 2}
+        type: 4
+        amount: 10
+    - rid: 199387986262229097
+      type: {class: EntitySO/ProjectileAttack, ns: ScriptableObjects, asm: Assembly-CSharp}
+      data:
+        projectile: {fileID: 11400000, guid: b6873b7d876855f429a7262bb8a43839, type: 2}
+        type: 2
+        amount: 10

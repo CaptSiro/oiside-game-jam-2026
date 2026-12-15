@@ -9,11 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67280daacc33cf34798da722652a390e, type: 3}
-  m_Name: Password
-  m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.ItemSO
-  itemType: 14
-  canBeCrafted: 0
-  categories: 
-  sourceObject1: 14
-  sourceObject2: 14
+  m_Script: {fileID: 11500000, guid: 9b192944542e0da40b7fe48c97794c62, type: 3}
+  m_Name: FiremanCombatEnd
+  m_EditorClassIdentifier: Assembly-CSharp::CustomEventType

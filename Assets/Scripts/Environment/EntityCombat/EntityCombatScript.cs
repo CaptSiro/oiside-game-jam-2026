@@ -46,6 +46,7 @@ namespace Environment.EntityCombat
             uIController.UpdateHealthBar(damage, false);
             if (currentHP <= 0)
             {
+                EntityCustomEventHandler.Instance.TriggerCustomEvent(entity.endCombatEvent);
                 playerRef.EndCombat();
                 Destroy(gameObject);
             }
@@ -61,6 +62,11 @@ namespace Environment.EntityCombat
                 int attack = Random.Range(0, entity.attacks.Length);
 
                 yield return entity.attacks[attack].Execute(this);
+
+                if (entity.attacksLimit != -1)
+                {
+                    TakeDamage(entity.health / entity.attacksLimit);
+                }
             }
 
         }
@@ -91,7 +97,23 @@ namespace Environment.EntityCombat
                     }
 
                     break;
+                
+                case EntitySO.ShootingType.sequence:
+                    
+                    EntitySO.ProjectileAttack a = new EntitySO.ProjectileAttack();
+                    a.projectile = attack.projectile;
+                    a.amount = 1;
+                    
+                    for (int i = 0; i < attack.amount; i++)
+                    {
+                        yield return new WaitForSeconds(0.1f);
+                        SpawnDirectedAttack(a);
+                    }
+
+                    break;
             }
+            
+            
         }
 
 
@@ -144,7 +166,7 @@ namespace Environment.EntityCombat
             {
                 Vector2 spawnPosition = PositionFromAngle(angleStep * i, new Vector2(transform.position.x, transform.position.y));
                 
-                Projectile p = Instantiate(projectilePrefab, spawnPosition, attack.projectile.defaultRotation ? Quaternion.identity :Quaternion.Euler(0, 0, (angleStep * i) - 90f));
+                Projectile p = Instantiate(projectilePrefab, spawnPosition, attack.projectile.defaultRotation ? Quaternion.identity :Quaternion.Euler(0, 0, (angleStep * i)));
                 p.Setup(attack.projectile, playerRef, spawnPosition - new Vector2(transform.position.x, transform.position.y));
             }
         }
@@ -224,8 +246,11 @@ namespace Environment.EntityCombat
             {
                 Vector3 lastPosition = transform.position;
                 yield return new WaitForSeconds(delay);
-                if(Vector3.Distance(lastPosition, transform.position) >= speed * delay - 0.1f)
-                    Instantiate(trailPrefab, lastPosition, Quaternion.identity);
+                if (Vector3.Distance(lastPosition, transform.position) >= speed * delay - 0.1f)
+                {
+                    GameObject spawned = Instantiate(trailPrefab, lastPosition, Quaternion.identity);
+                    Destroy(spawned, Random.Range(3f, 20f));
+                }
             }
         }
 

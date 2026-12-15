@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf311786c0a6924478b15c79d5cefbc6, type: 3}
   m_Name: Fireman
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.EntitySO
+  combatMusic: {fileID: 0}
   entityName: Fireman
   sprites:
   - {fileID: 4177165091594156555, guid: bf113662d9251304bb5012f545fcf0d5, type: 3}
@@ -47,6 +48,8 @@ MonoBehaviour:
   - rid: 199387759150628864
   - rid: 199387882765156352
   - rid: 199387882765156462
+  startCombatEvent: {fileID: 11400000, guid: e0d842957b29b3942b7444c17a4c394c, type: 2}
+  endCombatEvent: {fileID: 11400000, guid: 94c44fbd91acffe4a851d1176d24faef, type: 2}
   references:
     version: 2
     RefIds:

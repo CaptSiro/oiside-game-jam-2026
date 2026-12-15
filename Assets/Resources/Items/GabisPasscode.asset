@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GabisPasscode
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.ItemSO
   itemType: 15
-  canBeCrafted: 1
+  canBeCrafted: 0
   categories: 
   sourceObject1: 15
   sourceObject2: 15

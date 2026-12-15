@@ -12,6 +12,8 @@ namespace ScriptableObjects
     [CreateAssetMenu(fileName = "Entity", menuName = "Scriptable Objects/EntitySO")]
     public class EntitySO : ScriptableObject
     {
+        public MusicTrackSO combatMusic;
+
         public enum ActionType
         {
             Destroy,
@@ -51,6 +53,7 @@ namespace ScriptableObjects
             directed,
             around,
             circleSequence,
+            sequence
         }
 
         [Serializable]
@@ -118,6 +121,8 @@ namespace ScriptableObjects
         [Header("Combat")]
         public float health;
         public float delayBetweenAttacks;
+        public int attacksLimit = -1;
         [SerializeReference] public AttackBase[] attacks;
+        public CustomEventType startCombatEvent, endCombatEvent;
     }
 }

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf311786c0a6924478b15c79d5cefbc6, type: 3}
+  m_Name: GabisLogs
+  m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.EntitySO
+  combatMusic: {fileID: 0}
+  entityName: Gabi's logs
+  sprites:
+  - {fileID: 2045492094208909694, guid: e427e5d318a1b0b40a7347b2aad149d7, type: 3}
+  initialLine: "you/What is this?/#/\"S-03 (G.) \u2014 volunteer, lab tech. Responds to bright objects. Nesting behaviour noted.\"|\"S-09 \u2014 mimicry. Copied the guard's posture for 3 days. Do NOT let it near uniforms.\"|\"S-07 \u2014 cognition fully retained (!!). Staff-immersion protocol in effect. Believes it is a junior researcher. Suit compliance: excellent. Never let it remove the gloves.\""
+  itemActions: []
+  categoryActions: []
+  health: 0
+  delayBetweenAttacks: 0
+  attacksLimit: -1
+  attacks: []
+  startCombatEvent: {fileID: 0}
+  endCombatEvent: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []

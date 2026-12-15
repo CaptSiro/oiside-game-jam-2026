@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf311786c0a6924478b15c79d5cefbc6, type: 3}
   m_Name: Computer
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.EntitySO
+  combatMusic: {fileID: 0}
   entityName: Broken computer
   sprites:
   - {fileID: -1928200300737814378, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
@@ -43,14 +44,13 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 73d0d3c713e65d541b0d1d2665752bf8, type: 2}
       parameter: 0
       text: 
-  categoryActions:
-  - itemCategory: 3
-    actions:
-    - actionType: 5
-      resource: []
-      parameter: 0
-      text: Thou shalt not attack the computer.
-  combatType: 0
-  bulletHellDefinition:
-    projectileAttacks: []
-    attackDelay: 0
+  categoryActions: []
+  health: 0
+  delayBetweenAttacks: 0
+  attacksLimit: -1
+  attacks: []
+  startCombatEvent: {fileID: 0}
+  endCombatEvent: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []

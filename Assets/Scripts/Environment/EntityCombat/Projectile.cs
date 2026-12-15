@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Player;
 using ScriptableObjects.EntityProjectiles;
 using UnityEngine;
@@ -9,7 +10,7 @@ namespace Environment.EntityCombat
     public class Projectile : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer spriteRenderer;
-        [SerializeField] private BoxCollider2D collider;
+        [SerializeField] private PolygonCollider2D collider;
         [SerializeField] private Rigidbody2D rigidbody2D;
         
         private ProjectileSO projectileSO;
@@ -29,7 +30,18 @@ namespace Environment.EntityCombat
             {
                 spriteRenderer.sprite = proj.image[0];
             }
-            collider.size = spriteRenderer.sprite.bounds.size;
+            
+            collider.pathCount = spriteRenderer.sprite.GetPhysicsShapeCount();
+
+            for (int i = 0; i < collider.pathCount; i++)
+            {
+                List<Vector2> points = new List<Vector2>();
+
+                spriteRenderer.sprite.GetPhysicsShape(i, points);
+
+                collider.SetPath(i, points);
+            }
+
             rigidbody2D.linearVelocity = proj.speed * direction;
 
         }
@@ -42,8 +54,35 @@ namespace Environment.EntityCombat
             {
                 playerRef.GetScript<PlayerHealthBar>().TakeDamage(projectileSO.damage);
             }
+
+            if (collision.gameObject.layer == LayerMask.NameToLayer("RepelSurface"))
+            {
+                gameObject.layer = LayerMask.NameToLayer("RepelSurface");
+                rigidbody2D.linearVelocity = collision.relativeVelocity;
+                
+                float angle = Mathf.Atan2(
+                    rigidbody2D.linearVelocity.y,
+                    rigidbody2D.linearVelocity.x
+                ) * Mathf.Rad2Deg;
+
+                transform.rotation = Quaternion.Euler(0, 0, angle);
+                
+                return;
+            }
             
             Destroy(gameObject);
         }
-}
+
+        public void OnTriggerEnter2D(Collider2D other)
+        {
+            EntityCombatScript entityCombatScript = other.transform.GetComponent<EntityCombatScript>();
+            if (entityCombatScript != null)
+            {
+                entityCombatScript.TakeDamage(projectileSO.damage);
+                Destroy(gameObject);
+            }
+            
+            
+        }
+    }
 }

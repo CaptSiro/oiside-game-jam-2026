@@ -21,7 +21,7 @@ namespace ScriptableObjects
         Rubber,
         Cable,
         Microscope,
-        Password,
+        HatchCode,
         Office_Passcode
             
     }
