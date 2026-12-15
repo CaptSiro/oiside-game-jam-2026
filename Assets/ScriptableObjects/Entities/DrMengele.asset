@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf311786c0a6924478b15c79d5cefbc6, type: 3}
   m_Name: DrMengele
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.EntitySO
+  combatMusic: {fileID: 0}
   entityName: Dr. Mengele
   sprites:
   - {fileID: -192188599730103900, guid: a052f87307aad6d428536bf0b6d88b32, type: 3}
-  initialLine: you/Doctor is, is that you?/$/. . .
+  initialLine: $/Who's there? Pavel? Is that you, Pavel?/you/Doctor? It's . . . yes. It's me./$/Thank God. Did you see it? The specimen? It was here. I heard it breathing./$/I cant very well.
   itemActions:
   - itemSO: {fileID: 11400000, guid: 4a2a557b52461564d8a08091e0310b6b, type: 2}
     actions:
@@ -28,30 +29,32 @@ MonoBehaviour:
       - {fileID: -3304227480795285332, guid: a052f87307aad6d428536bf0b6d88b32, type: 3}
       parameter: 0
       text: 
-  - itemSO: {fileID: 11400000, guid: 863fb8a1987fb0c4b86c4c529f4240f0, type: 2}
+  - itemSO: {fileID: 11400000, guid: 73d0d3c713e65d541b0d1d2665752bf8, type: 2}
     actions:
-    - actionType: 1
-      resource:
-      - {fileID: 21300000, guid: fb3cad22c5c7d03459f827477e557140, type: 3}
+    - actionType: 6
+      resource: []
       parameter: 0
-      text: 
-    - actionType: 4
+      text: $/Fine you can go, i will stay and look out for the specimen.
+    - actionType: 7
       resource:
-      - {fileID: 21300000, guid: fb3cad22c5c7d03459f827477e557140, type: 3}
+      - {fileID: 11400000, guid: 4f9c406b166cc9a4296d5abf8b6ad3c7, type: 2}
       parameter: 0
       text: 
   categoryActions:
   - itemCategory: 3
     actions:
-    - actionType: 0
+    - actionType: 5
       resource: []
       parameter: 0
       text: 
   health: 100
   delayBetweenAttacks: 1
+  attacksLimit: -1
   attacks:
   - rid: 8377075031280451681
   - rid: 8377075036781543507
+  startCombatEvent: {fileID: 11400000, guid: b93898eb2191ba248bdf741268e2d325, type: 2}
+  endCombatEvent: {fileID: 11400000, guid: 4f9c406b166cc9a4296d5abf8b6ad3c7, type: 2}
   references:
     version: 2
     RefIds:
@@ -69,3 +72,4 @@ MonoBehaviour:
         numberOfBounces: 0
         maxDistance: -1
         isGuided: 0
+        objectInTrail: {fileID: 0}

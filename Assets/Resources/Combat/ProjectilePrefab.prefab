@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 880501450900664306}
   - component: {fileID: 74766455381083443}
   - component: {fileID: 438884332915956790}
-  - component: {fileID: 2916125313836078074}
+  - component: {fileID: 964406165659538520}
   - component: {fileID: 5883310445384829152}
   m_Layer: 8
   m_Name: ProjectilePrefab
@@ -122,8 +122,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!61 &2916125313836078074
-BoxCollider2D:
+--- !u!60 &964406165659538520
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -166,8 +166,14 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0, y: 1}
+      - {x: -0.95105654, y: 0.30901697}
+      - {x: -0.5877852, y: -0.80901706}
+      - {x: 0.58778536, y: -0.80901694}
+      - {x: 0.9510565, y: 0.30901712}
+  m_UseDelaunayMesh: 1
 --- !u!114 &5883310445384829152
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181,5 +187,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Environment.EntityCombat.Projectile
   spriteRenderer: {fileID: 74766455381083443}
-  collider: {fileID: 2916125313836078074}
+  collider: {fileID: 964406165659538520}
   rigidbody2D: {fileID: 438884332915956790}

@@ -21,7 +21,7 @@ namespace Player.UI.Interaction
         [SerializeField] private Crafting crafting;
         [SerializeField] private UIController uIController;
         [SerializeField] private Image displayImage, playerImage;
-        [SerializeField] private TextMeshProUGUI entityNameText, dialogueText, dialogSource;
+        [SerializeField] private TextMeshProUGUI entityNameText, dialogueText, dialogSource, interactionText;
         [SerializeField] private GameObject KilledScreen, restartButton, leaveButton;
         [SerializeField] private Sprite[] killedPlayerSprites;
 
@@ -50,12 +50,15 @@ namespace Player.UI.Interaction
 
         public void SetEntity(EntitySO entity, EntityInteraction entityObject)
         {
+            interactionText.text = "";
             EntityAnimationIndex = 0;
             currentEntity = entity;
             displayImage.sprite = entity.sprites[0];
             displayImage.rectTransform.sizeDelta = entity.sprites[0].rect.size * 16;
             entitySprites = entity.sprites;
+            acceptsItems = true;
             leaveButton.SetActive(true);
+            
 
             writeCoroutine = StartCoroutine(WriteDialog(entity.initialLine));
 
@@ -186,13 +189,19 @@ namespace Player.UI.Interaction
 
                 for (int i = 0; i < parts.Length; i += 2)
                 {
-                    if (parts[i].Equals("$"))
+                    switch (parts[i])
                     {
-                        dialogSource.text = currentEntity.entityName;
-                    }
-                    else
-                    {
-                        dialogSource.text = parts[i];
+                        case "$":
+                            dialogSource.text = currentEntity.entityName;
+                            break;
+                        
+                        case "#":
+                            interactionText.text = parts[i + 1].Replace('|', '\n');
+                            continue;
+                        
+                        default:
+                            dialogSource.text = parts[i];
+                            break;
                     }
 
                     string line = "";
@@ -247,7 +256,7 @@ namespace Player.UI.Interaction
             uIController.CloseWindow(1);
             currentEntityReference.StartCombat(uIController.GetPlayerRef());
             currentEntityReference.ColliderToTrigger();
-            
+            EntityCustomEventHandler.Instance.TriggerCustomEvent(currentEntity.startCombatEvent);
         }
     }
 }

@@ -70,9 +70,9 @@ namespace Player
                 
             }
 
-            if (interactable.layer == LayerMask.NameToLayer("End"))
+            if (interactable.layer == LayerMask.NameToLayer("ChapterTransfer"))
             {
-                uiController.ShowEndScreen();
+                interactable.transform.GetComponent<ChapterTransfer>().Interact(playerRef);
             }
         }
 

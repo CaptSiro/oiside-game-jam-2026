@@ -12,25 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf311786c0a6924478b15c79d5cefbc6, type: 3}
   m_Name: Doors
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.EntitySO
+  combatMusic: {fileID: 0}
   entityName: Exit doors
   sprites:
   - {fileID: 5213229242370633579, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
+  - {fileID: 5213229242370633579, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
+  - {fileID: -1437283734, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
+  - {fileID: -1437283734, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
+  - {fileID: -1315287880, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
+  - {fileID: -1315287880, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
   initialLine: 
-  itemActions:
-  - itemSO: {fileID: 11400000, guid: 73d0d3c713e65d541b0d1d2665752bf8, type: 2}
-    actions:
-    - actionType: 4
-      resource: []
-      parameter: 0
-      text: 
-    - actionType: 1
-      resource:
-      - {fileID: -1437283734, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
-      parameter: 0
-      text: 
-    - actionType: 6
-      resource:
-      - {fileID: -1437283734, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
-      parameter: 0
-      text: you/finaly i can get out of here.
+  itemActions: []
   categoryActions: []
+  health: 0
+  delayBetweenAttacks: 0
+  attacksLimit: -1
+  attacks: []
+  startCombatEvent: {fileID: 0}
+  endCombatEvent: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
