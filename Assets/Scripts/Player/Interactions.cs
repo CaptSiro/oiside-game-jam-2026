@@ -1,8 +1,9 @@
-using System;
 using Environment;
 using Environment.Interactable;
 using Player.UI;
 using Player.UI.Interaction;
+using ScriptableObjects;
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -115,11 +116,17 @@ namespace Player
                 }
             }
         }
-        
+
         private void NewItemHandling()
         {
-            crafting.UnlockNewItem(((ItemPickUp)interactionObject).PickUp());
-            
+            Vector3 pickupPos = interactionObject.transform.position;
+            ItemSO pickedUpItem = ((ItemPickUp)interactionObject).PickUp();
+            crafting.UnlockNewItem(pickedUpItem);
+
+            if (SoundManager.instance != null)
+            {
+                SoundManager.instance.PlayItemTouchSound(pickedUpItem, pickupPos);
+            }
         }
 
         private void EntityInteract()

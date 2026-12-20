@@ -24,6 +24,7 @@ namespace ScriptableObjects
             StartCombat,
             SayLine,
             CustomEvent,
+            ExtinguishFire,
         }
 
         /// <summary>

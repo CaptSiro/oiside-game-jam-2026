@@ -56,5 +56,10 @@ namespace ScriptableObjects
         [Header("Sources")]
         public ItemType sourceObject1;
         public ItemType sourceObject2;
+
+        [Space(10)]
+        [Header("Audio")]
+        public AudioClip touchSound;
+        [Range(0f, 1f)] public float touchVolume = 1f;
     }
 }

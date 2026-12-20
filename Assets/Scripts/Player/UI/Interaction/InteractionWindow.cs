@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Linq;
 using Environment.Interactable;
+using Environment;
 using ScriptableObjects;
 using TMPro;
 using UnityEngine;
@@ -85,8 +86,13 @@ namespace Player.UI.Interaction
 
         public void UseItem(ItemSO usedItem)
         {
-            if(!acceptsItems) return;
-            
+            if (!acceptsItems) return;
+
+            if (SoundManager.instance != null)
+            {
+                SoundManager.instance.PlayItemTouchSound(usedItem, transform.position);
+            }
+
             foreach (var t in currentEntity.itemActions)
             {
                 if (t.itemSO.itemType == usedItem.itemType)
@@ -165,11 +171,18 @@ namespace Player.UI.Interaction
                     }
                     writeCoroutine = StartCoroutine(WriteDialog(actions.text));
                     break;
-                
+
                 case EntitySO.ActionType.CustomEvent:
-                        EntityCustomEventHandler.Instance.TriggerCustomEvent((CustomEventType)actions.resource[0]);
+                    EntityCustomEventHandler.Instance.TriggerCustomEvent((CustomEventType)actions.resource[0]);
                     break;
-                    
+
+                case EntitySO.ActionType.ExtinguishFire:
+                    FireAudio fireAudio = currentEntityReference.GetComponent<FireAudio>();
+                    if (fireAudio != null)
+                    {
+                        fireAudio.Extinguish();
+                    }
+                    break;
             }
         }
 
