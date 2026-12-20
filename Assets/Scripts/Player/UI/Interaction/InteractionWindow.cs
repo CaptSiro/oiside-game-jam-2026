@@ -85,8 +85,13 @@ namespace Player.UI.Interaction
 
         public void UseItem(ItemSO usedItem)
         {
-            if(!acceptsItems) return;
-            
+            if (!acceptsItems) return;
+
+            if (SoundManager.instance != null)
+            {
+                SoundManager.instance.PlayItemTouchSound(usedItem, transform.position);
+            }
+
             foreach (var t in currentEntity.itemActions)
             {
                 if (t.itemSO.itemType == usedItem.itemType)
