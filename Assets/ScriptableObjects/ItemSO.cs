@@ -22,8 +22,9 @@ namespace ScriptableObjects
         Cable,
         Microscope,
         HatchCode,
-        Office_Passcode
-            
+        Office_Passcode,
+        Electricity,
+        Fuse            
     }
 
     public static class ItemTypeExtensions

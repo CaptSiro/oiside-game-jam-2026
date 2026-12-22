@@ -15,7 +15,9 @@ namespace Environment.Interactable
         private UIController uiController;
         public void Interact(PlayerMainScript playerRef)
         {
+            Debug.Log("dont destroy " + playerRef.gameObject.name);
             uiController = playerRef.GetScript<UIController>();
+            DontDestroyOnLoad(playerRef.gameObject);
             uiController.ShowTitleScreen(screenText);
             StartCoroutine(SceneTransferDelay(playerRef));
         }
