@@ -55,7 +55,23 @@ namespace Player.UI.Interaction
             EntityAnimationIndex = 0;
             currentEntity = entity;
             displayImage.sprite = entity.sprites[0];
-            displayImage.rectTransform.sizeDelta = entity.sprites[0].rect.size * 16;
+            Vector2 displaySize = entity.sprites[0].rect.size * 16;
+            if (displaySize.x > displaySize.y)
+            {
+                if (displaySize.x > 256)
+                {
+                    displaySize *= 256/displaySize.x;
+                }
+            }
+            else
+            {
+                if (displaySize.y > 256)
+                {
+                    displaySize *= 256/displaySize.y;
+                }
+            }
+            displayImage.rectTransform.sizeDelta = displaySize;
+            
             entitySprites = entity.sprites;
             acceptsItems = true;
             leaveButton.SetActive(true);
