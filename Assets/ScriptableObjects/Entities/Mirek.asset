@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf311786c0a6924478b15c79d5cefbc6, type: 3}
+  m_Name: Mirek
+  m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.EntitySO
+  combatMusic: {fileID: 0}
+  entityName: MIrek
+  sprites:
+  - {fileID: -692277123625908073, guid: f5491e85b086c5e42b2144fb4def893c, type: 3}
+  initialLine: 
+  itemActions: []
+  categoryActions: []
+  health: 0
+  delayBetweenAttacks: 0
+  attacksLimit: -1
+  attacks: []
+  startCombatEvent: {fileID: 0}
+  endCombatEvent: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
