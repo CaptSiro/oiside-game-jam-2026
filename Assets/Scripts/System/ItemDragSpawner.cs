@@ -41,12 +41,14 @@ namespace System
 
         public void OnBeginDrag(PointerEventData eventData)
         {
+            if (SoundManager.instance != null)
+            {
+                SoundManager.instance.PlayItemTouchSound(item, transform.position);
+            }
+
             draggedItem = Instantiate(itemPrefab, dragLayer);
-            
             draggedItem.SetItem(item);
-
             draggedItem.GetComponent<CanvasGroup>().blocksRaycasts = false;
-
             UpdatePosition(eventData);
         }
 

@@ -17,3 +17,5 @@ MonoBehaviour:
   categories: 
   sourceObject1: 4
   sourceObject2: 7
+  touchSound: {fileID: 8300000, guid: d5733df211fc22c4abea9f232177e402, type: 3}
+  touchVolume: 1

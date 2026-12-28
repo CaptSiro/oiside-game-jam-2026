@@ -396,6 +396,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: MaintananceDetails_13
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1de1d88f4e71d04390db3f4f71c6fcc
+      internalID: 2075121181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -417,6 +439,7 @@ TextureImporter:
       MaintananceDetails_10: -319301554
       MaintananceDetails_11: 215846394
       MaintananceDetails_12: 2003110757
+      MaintananceDetails_13: 2075121181
       MaintananceDetails_2: 5577200187597864829
       MaintananceDetails_3: -7432075961447836534
       MaintananceDetails_4: -289634722

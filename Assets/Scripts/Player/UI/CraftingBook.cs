@@ -75,11 +75,13 @@ namespace Player.UI
 
         public void NextPage()
         {
+            if (SoundManager.instance != null) SoundManager.instance.PlayPageFlip();
             SelectPage(page + 1);
         }
 
         public void PreviousPage()
         {
+            if (SoundManager.instance != null) SoundManager.instance.PlayPageFlip();
             SelectPage(page - 1);
         }
 
@@ -92,9 +94,14 @@ namespace Player.UI
         {
             SetCraftingSlot(item, 1);
         }
-        
+
         public void SetCraftingSlot(ItemSO item, int slot)
         {
+            if (SoundManager.instance != null)
+            {
+                SoundManager.instance.PlayItemTouchSound(item, transform.position);
+            }
+
             slotItems[slot] = item;
             craftingSlotsText[slot].text = item.itemType.ToDisplayString();
 
@@ -107,15 +114,18 @@ namespace Player.UI
                 {
                     craftingSlotsText[2].text = unlockedItem.itemType.ToDisplayString();
                     crafting.UnlockNewItem(unlockedItem);
-                    StartCoroutine(DelayNewItem());
+                    StartCoroutine(DelayNewItem(unlockedItem));
                 }
-                
             }
         }
 
-        private IEnumerator DelayNewItem()
+        private IEnumerator DelayNewItem(ItemSO craftedItem)
         {
             yield return new WaitForSeconds(0.5f);
+            if (SoundManager.instance != null)
+            {
+                SoundManager.instance.PlayItemTouchSound(craftedItem, transform.position);
+            }
             UpdateUI();
         }
         
