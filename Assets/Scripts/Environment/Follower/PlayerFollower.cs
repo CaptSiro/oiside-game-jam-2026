@@ -57,8 +57,8 @@ namespace Environment.Follower
         [Tooltip("Played while standing. Leave empty to use the sprite the NPC had when it started following.")]
         [SerializeField] private Sprite[] idleSprites;
 
-        [Tooltip("Tick if the sprites are drawn facing right; they get flipped when walking left. Untick if they face left.")]
-        [SerializeField] private bool spritesFaceRight = true;
+        // [Tooltip("Tick if the sprites are drawn facing right; they get flipped when walking left. Untick if they face left.")]
+        // [SerializeField] private bool spritesFaceRight = true;
 
         [Header("Events")]
         [Tooltip("E.g. unlock the companion pseudo-item (\"Fireman\", \"Mirek\") in the crafting book.")]
@@ -214,7 +214,7 @@ namespace Environment.Follower
         {
             if (spriteRenderer == null || Mathf.Abs(directionX) < 0.001f) return;
             bool movingLeft = directionX < 0f;
-            spriteRenderer.flipX = spritesFaceRight ? movingLeft : !movingLeft;
+            // spriteRenderer.flipX = spritesFaceRight ? movingLeft : !movingLeft;
         }
 
         private void SetWalking(bool walking)

@@ -887,7 +887,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8165773254878270307, guid: b6e126383312e8040a68dfd839102ce3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 614408303}
   m_SourcePrefab: {fileID: 100100000, guid: b6e126383312e8040a68dfd839102ce3, type: 3}
 --- !u!4 &614408298 stripped
 Transform:
@@ -899,6 +902,35 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8165773254878270307, guid: b6e126383312e8040a68dfd839102ce3, type: 3}
   m_PrefabInstance: {fileID: 614408297}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &614408303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 614408299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d79f3a6f7e8a8845b30629b8d8a86eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Environment.Follower.PlayerFollower
+  followOnStart: 0
+  followDistance: 1
+  maxSpeed: 6
+  stopDistance: 0.05
+  teleportDistance: 8
+  passThroughPlayer: 1
+  walkSprites:
+  - {fileID: 2014036242140623238, guid: f5491e85b086c5e42b2144fb4def893c, type: 3}
+  - {fileID: -7712690197591092770, guid: f5491e85b086c5e42b2144fb4def893c, type: 3}
+  idleSprites:
+  - {fileID: -692277123625908073, guid: f5491e85b086c5e42b2144fb4def893c, type: 3}
+  onStartFollowing:
+    m_PersistentCalls:
+      m_Calls: []
+  onStopFollowing:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &767498248
 GameObject:
   m_ObjectHideFlags: 0
