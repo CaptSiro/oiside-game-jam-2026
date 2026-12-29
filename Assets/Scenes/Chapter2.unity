@@ -437,6 +437,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 1
           m_CallState: 2
+        - m_Target: {fileID: 614408303}
+          m_TargetAssemblyTypeName: Environment.Follower.PlayerFollower, Assembly-CSharp
+          m_MethodName: StartFollowing
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
 --- !u!114 &354933804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -514,6 +526,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   UnlockedItems: []
+  UnlockedInformation: []
+  UnlockedCompanions: []
 --- !u!4 &354933806
 Transform:
   m_ObjectHideFlags: 0
@@ -925,6 +939,7 @@ MonoBehaviour:
   - {fileID: -7712690197591092770, guid: f5491e85b086c5e42b2144fb4def893c, type: 3}
   idleSprites:
   - {fileID: -692277123625908073, guid: f5491e85b086c5e42b2144fb4def893c, type: 3}
+  companionItem: {fileID: 11400000, guid: b7c1facaccd52fe42af45c1acf687847, type: 2}
   onStartFollowing:
     m_PersistentCalls:
       m_Calls: []

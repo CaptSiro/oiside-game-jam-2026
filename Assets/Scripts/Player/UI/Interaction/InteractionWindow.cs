@@ -4,6 +4,7 @@ using System.Collections;
 using System.Linq;
 using Environment.Interactable;
 using Environment;
+using Environment.Follower;
 using ScriptableObjects;
 using TMPro;
 using UnityEngine;
@@ -197,6 +198,15 @@ namespace Player.UI.Interaction
                     if (fireAudio != null)
                     {
                         fireAudio.Extinguish();
+                    }
+                    break;
+                
+                case EntitySO.ActionType.StartFollowing:
+                    PlayerFollower follower = currentEntityReference.GetComponent<PlayerFollower>();
+                    if (follower != null)
+                    {
+                        follower.StartFollowing();
+                        craftingBook.UpdateUI();
                     }
                     break;
             }

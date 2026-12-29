@@ -2103,6 +2103,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   UnlockedItems: []
+  UnlockedInformation: []
+  UnlockedCompanions: []
 --- !u!4 &877396283
 Transform:
   m_ObjectHideFlags: 0
@@ -3338,6 +3340,7 @@ MonoBehaviour:
   - {fileID: -689797692, guid: bf113662d9251304bb5012f545fcf0d5, type: 3}
   idleSprites:
   - {fileID: 7091566475817151718, guid: bf113662d9251304bb5012f545fcf0d5, type: 3}
+  companionItem: {fileID: 11400000, guid: 348818635b6b12d4682683b23e931ac5, type: 2}
   onStartFollowing:
     m_PersistentCalls:
       m_Calls: []

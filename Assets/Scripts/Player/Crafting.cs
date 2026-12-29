@@ -13,10 +13,22 @@ namespace Player
         private Dictionary<string, ItemSO> craftingResultLookUp;
 
         [SerializeField] private List<ItemSO> UnlockedItems;
+        [SerializeField] private List<ItemSO> UnlockedInformation;
+        [SerializeField] private List<ItemSO> UnlockedCompanions;
 
         public List<ItemSO> GetUnlockedItems()
         {
             return UnlockedItems;
+        }
+
+        public List<ItemSO> GetUnlockedInformation()
+        {
+            return UnlockedInformation;
+        }
+
+        public List<ItemSO> GetUnlockedCompanions()
+        {
+            return UnlockedCompanions;
         }
 
         public ItemSO GetCraftingResult(string key)
@@ -47,7 +59,28 @@ namespace Player
                 return;
             }
 
-            UnlockedItems.Add(item);
+            if (item.categories.Length > 0)
+            {
+                switch (item.categories[0])
+                {
+                    case ItemSO.Category.Companion:
+                        UnlockedCompanions.Add(item);
+                        break;
+                
+                    case ItemSO.Category.Information:
+                        UnlockedInformation.Add(item);
+                        break;
+                
+                    default:
+                        UnlockedItems.Add(item);
+                        break;
+                }
+            }
+            else
+            {
+                UnlockedItems.Add(item);    
+            }
+
         }
     }
 }

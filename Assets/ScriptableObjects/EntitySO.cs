@@ -25,6 +25,7 @@ namespace ScriptableObjects
             SayLine,
             CustomEvent,
             ExtinguishFire,
+            StartFollowing
         }
 
         /// <summary>

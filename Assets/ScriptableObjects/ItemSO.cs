@@ -24,7 +24,9 @@ namespace ScriptableObjects
         HatchCode,
         Office_Passcode,
         Electricity,
-        Fuse            
+        Fuse,
+        Fireman,
+        Mirek,
     }
 
     public static class ItemTypeExtensions
@@ -44,7 +46,9 @@ namespace ScriptableObjects
             Flammable,
             Extinguisher,
             Solid,
-            Weapon
+            Weapon,
+            Information,
+            Companion,
         }
         
         [Header("Properties")]
