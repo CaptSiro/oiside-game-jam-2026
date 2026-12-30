@@ -62,7 +62,7 @@ namespace Environment.EntityCombat
                 int attack = Random.Range(0, entity.attacks.Length);
 
                 yield return entity.attacks[attack].Execute(this);
-
+                
                 if (entity.attacksLimit != -1)
                 {
                     TakeDamage(entity.health / entity.attacksLimit);
@@ -239,7 +239,7 @@ namespace Environment.EntityCombat
             rb2d.constraints = RigidbodyConstraints2D.FreezeAll;
         }
 
-        private IEnumerator SpawnTrail(GameObject trailPrefab, float speed)
+        private IEnumerator SpawnTrail(ChargeAttackTrail trailPrefab, float speed)
         {
             float delay = 1f/speed;
             while (isCharging)
@@ -248,8 +248,8 @@ namespace Environment.EntityCombat
                 yield return new WaitForSeconds(delay);
                 if (Vector3.Distance(lastPosition, transform.position) >= speed * delay - 0.1f)
                 {
-                    GameObject spawned = Instantiate(trailPrefab, lastPosition, Quaternion.identity);
-                    Destroy(spawned, Random.Range(3f, 20f));
+                    ChargeAttackTrail spawned = Instantiate(trailPrefab, lastPosition, Quaternion.identity);
+                    spawned.Setup(Random.Range(3f, 20f));
                 }
             }
         }

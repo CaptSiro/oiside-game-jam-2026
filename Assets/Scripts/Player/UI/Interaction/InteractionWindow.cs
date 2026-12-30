@@ -22,7 +22,7 @@ namespace Player.UI.Interaction
         [SerializeField] private CraftingBook craftingBook;
         [SerializeField] private Crafting crafting;
         [SerializeField] private UIController uIController;
-        [SerializeField] private Image displayImage, playerImage;
+        [SerializeField] private Image displayImage, playerImage, secondarySprite;
         [SerializeField] private TextMeshProUGUI entityNameText, dialogueText, dialogSource, interactionText;
         [SerializeField] private GameObject KilledScreen, restartButton, leaveButton;
         [SerializeField] private Sprite[] killedPlayerSprites;
@@ -55,6 +55,7 @@ namespace Player.UI.Interaction
             interactionText.text = "";
             EntityAnimationIndex = 0;
             currentEntity = entity;
+            secondarySprite.gameObject.SetActive(false);
             displayImage.sprite = entity.sprites[0];
             Vector2 displaySize = entity.sprites[0].rect.size * 16;
             if (displaySize.x > displaySize.y)
@@ -208,6 +209,11 @@ namespace Player.UI.Interaction
                         follower.StartFollowing();
                         craftingBook.UpdateUI();
                     }
+                    break;
+                
+                case EntitySO.ActionType.AddSecondSprite:
+                    secondarySprite.gameObject.SetActive(true);
+                    secondarySprite.sprite = actions.resource[0] as Sprite;
                     break;
             }
         }

@@ -66,7 +66,7 @@ MonoBehaviour:
         numberOfBounces: 0
         maxDistance: -1
         isGuided: 0
-        objectInTrail: {fileID: 0}
+        objectInTrail: {fileID: 4205849037730802548, guid: e7bc170deece4ff42a46cb546ee617db, type: 3}
     - rid: 199387882765156352
       type: {class: EntitySO/ChargeAttack, ns: ScriptableObjects, asm: Assembly-CSharp}
       data:
@@ -75,7 +75,7 @@ MonoBehaviour:
         numberOfBounces: 0
         maxDistance: -1
         isGuided: 0
-        objectInTrail: {fileID: 7129144252887851031, guid: e7bc170deece4ff42a46cb546ee617db, type: 3}
+        objectInTrail: {fileID: 0}
     - rid: 199387882765156462
       type: {class: EntitySO/ProjectileAttack, ns: ScriptableObjects, asm: Assembly-CSharp}
       data:

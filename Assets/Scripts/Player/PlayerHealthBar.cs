@@ -53,8 +53,13 @@ namespace Player
 
             Movement movement = playerRef.GetScript<Movement>();
             if (movement != null) movement.enabled = false;
-
+            
+            playerRef.EndCombat();
+            UIController ui = playerRef.GetScript<UIController>();
+            ui.ShowDeathScreen(true);
+            
             yield return new WaitForSecondsRealtime(waitTime);
+            ui.ShowDeathScreen(false);
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 

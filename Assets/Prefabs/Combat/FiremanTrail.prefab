@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6957208193975932579}
   - component: {fileID: 8790531452101913353}
   - component: {fileID: 3806593731201133923}
+  - component: {fileID: 4205849037730802548}
   m_Layer: 0
   m_Name: FiremanTrail
   m_TagString: Untagged
@@ -83,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1098286324429101383, guid: 9e9b192b90589034badefaaba88eb4a5, type: 3}
+  m_Sprite: {fileID: -8813013724761210009, guid: 8a2dac3f584893b4dafabe4519d75712, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -154,3 +155,23 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.375, y: 0.8125}
   m_EdgeRadius: 0
+--- !u!114 &4205849037730802548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7129144252887851031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec033fc5b54a35d44abe6782491aa5d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Environment.EntityCombat.ChargeAttackTrail
+  damage: 10
+  damageScalesWithSpeed: 0
+  spriteRenderer: {fileID: 6957208193975932579}
+  sprites:
+  - {fileID: -8813013724761210009, guid: 8a2dac3f584893b4dafabe4519d75712, type: 3}
+  - {fileID: 3620247905914555996, guid: 8a2dac3f584893b4dafabe4519d75712, type: 3}
+  - {fileID: -77248153, guid: 8a2dac3f584893b4dafabe4519d75712, type: 3}
+  - {fileID: 1209026684, guid: 8a2dac3f584893b4dafabe4519d75712, type: 3}
