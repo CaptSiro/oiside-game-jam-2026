@@ -73,6 +73,7 @@ namespace Environment.Follower
         
         
         private PlayerTrail trail;
+        private PlayerMainScript playerRef;
         private SpriteRenderer spriteRenderer;
         private EntityInteraction entityInteraction;
         private Rigidbody2D rb;
@@ -114,16 +115,17 @@ namespace Environment.Follower
             
             if (trail == null)
             {
-                var player = FindAnyObjectByType<PlayerMainScript>();
-                if (player == null)
+                playerRef = FindAnyObjectByType<PlayerMainScript>();
+                if (playerRef == null)
                 {
                     Debug.LogWarning($"{name}: PlayerFollower found no player (PlayerMainScript) in the scene.", this);
                     return;
                 }
 
-                trail = player.GetComponent<PlayerTrail>();
-                player.GetScript<Crafting>().UnlockNewItem(companionItem);
-                if (trail == null) trail = player.gameObject.AddComponent<PlayerTrail>();
+                trail = playerRef.GetComponent<PlayerTrail>();
+                if (trail == null) trail = playerRef.gameObject.AddComponent<PlayerTrail>();
+                trail.AddCompanion(companionItem, this);
+                playerRef.GetScript<Crafting>().UnlockNewItem(companionItem);
             }
 
             IsFollowing = true;
@@ -145,6 +147,7 @@ namespace Environment.Follower
             if (!IsFollowing) return;
 
             SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
+            playerRef.GetScript<Crafting>().RemoveCompanion(companionItem);
             
             IsFollowing = false;
             activeFollowers.Remove(this);
@@ -212,7 +215,7 @@ namespace Environment.Follower
             return trail.TryPointBehind(followDistance * place, out target);
         }
 
-        private void MoveTo(Vector2 position)
+        public void MoveTo(Vector2 position)
         {
             if (rb != null) rb.MovePosition(position);
             else transform.position = new Vector3(position.x, position.y, transform.position.z);

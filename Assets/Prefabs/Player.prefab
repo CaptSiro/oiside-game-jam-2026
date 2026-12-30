@@ -1025,6 +1025,7 @@ MonoBehaviour:
   UnlockedItems: []
   UnlockedInformation: []
   UnlockedCompanions: []
+  RemovedCompanions: []
 --- !u!114 &4078131223957844897
 MonoBehaviour:
   m_ObjectHideFlags: 0

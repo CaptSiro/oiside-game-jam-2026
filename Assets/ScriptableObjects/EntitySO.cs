@@ -26,7 +26,8 @@ namespace ScriptableObjects
             CustomEvent,
             ExtinguishFire,
             StartFollowing,
-            AddSecondSprite
+            AddSecondSprite,
+            StopFollowing
         }
 
         /// <summary>

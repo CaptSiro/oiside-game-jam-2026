@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using NUnit.Framework;
+using Player.UI;
 using ScriptableObjects;
 using UnityEngine;
 
@@ -15,6 +17,7 @@ namespace Player
         [SerializeField] private List<ItemSO> UnlockedItems;
         [SerializeField] private List<ItemSO> UnlockedInformation;
         [SerializeField] private List<ItemSO> UnlockedCompanions;
+        [SerializeField] private List<ItemSO> RemovedCompanions;
 
         public List<ItemSO> GetUnlockedItems()
         {
@@ -29,6 +32,13 @@ namespace Player
         public List<ItemSO> GetUnlockedCompanions()
         {
             return UnlockedCompanions;
+        }
+
+        public List<ItemSO> GetRemovedCompanions()
+        {
+            List<ItemSO> returnList = RemovedCompanions;
+            RemovedCompanions = new List<ItemSO>();
+            return returnList;
         }
 
         public ItemSO GetCraftingResult(string key)
@@ -81,6 +91,12 @@ namespace Player
                 UnlockedItems.Add(item);    
             }
 
+        }
+
+        public void RemoveCompanion(ItemSO item)
+        {
+            UnlockedCompanions.Remove(item);
+            RemovedCompanions.Add(item);
         }
     }
 }

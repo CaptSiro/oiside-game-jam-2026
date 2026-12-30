@@ -117,7 +117,11 @@ namespace Player.UI.Interaction
                 {
                     foreach (var ac in t.actions)
                     {
-                        HandleAction(ac);
+                        HandleAction(ac, usedItem);
+                    }
+                    if (usedItem.categories[0] == ItemSO.Category.Companion)
+                    {
+                        crafting.transform.GetComponent<PlayerTrail>().GetCompanion(usedItem).MoveTo(currentEntityReference.transform.position);
                     }
                     return;
                 }
@@ -129,14 +133,16 @@ namespace Player.UI.Interaction
                 {
                     foreach (var ac in t1.actions)
                     {
-                        HandleAction(ac);
+                        HandleAction(ac, usedItem);
                     }
                     return;
                 }
             }
+
+
         }
 
-        private void HandleAction(EntitySO.Action actions)
+        private void HandleAction(EntitySO.Action actions, ItemSO item)
         {
             switch (actions.actionType)
             {
@@ -214,6 +220,26 @@ namespace Player.UI.Interaction
                 case EntitySO.ActionType.AddSecondSprite:
                     secondarySprite.gameObject.SetActive(true);
                     secondarySprite.sprite = actions.resource[0] as Sprite;
+                    if (actions.parameter > 0)
+                    {
+                        secondarySprite.transform.SetSiblingIndex(displayImage.rectTransform.GetSiblingIndex() + 1);
+                    }
+                    else
+                    {
+                        secondarySprite.transform.SetSiblingIndex(displayImage.rectTransform.GetSiblingIndex() - 1);
+                    }
+                    break;
+                
+                case EntitySO.ActionType.StopFollowing:
+                    if (item.categories[0] == ItemSO.Category.Companion)
+                    {
+                        follower = crafting.transform.GetComponent<PlayerTrail>().GetCompanion(item);
+                        if (follower != null)
+                        {
+                            follower.StopFollowing();
+                            craftingBook.UpdateUI();
+                        }
+                    }
                     break;
             }
         }

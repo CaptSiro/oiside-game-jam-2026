@@ -57,11 +57,14 @@ namespace Player.UI
                     break;
                 case 2:
                     UnlockedItems = crafting.GetUnlockedCompanions();
+                    List<ItemSO> RemovedItems = crafting.GetRemovedCompanions();
+                    foreach (var item in RemovedItems)
+                    {
+                        RemoveItemButton(2, item);
+                    }
                     break;
             }
-
-            Debug.Log(lastShowAmount[0].ToString() + lastShowAmount[1].ToString() + lastShowAmount[2].ToString());
-            Debug.Log(UnlockedItems.Count);
+            
             for (int i = lastShowAmount[displayedItems]; i < UnlockedItems.Count; i++)
             {
                 int childIndex = itemButtons[displayedItems].Count();
@@ -82,6 +85,18 @@ namespace Player.UI
             }
             lastShowAmount[displayedItems] = UnlockedItems.Count;
             SelectPage(0);
+        }
+
+        public void RemoveItemButton(int type, ItemSO item)
+        {
+            for (int i = 0; i < itemButtons[type].Count; i++)
+            {
+                if (itemButtons[type][i].GetItem().itemType == item.itemType)
+                {
+                    Destroy(itemButtons[type][i].gameObject);
+                    itemButtons[type].RemoveAt(i);
+                }
+            }
         }
 
         public void SelectItemsToShow(int type)
