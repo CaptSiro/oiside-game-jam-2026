@@ -119,7 +119,7 @@ namespace Player.UI.Interaction
                     {
                         HandleAction(ac, usedItem);
                     }
-                    if (usedItem.categories[0] == ItemSO.Category.Companion)
+                    if (usedItem.categories.Length > 0 && usedItem.categories[0] == ItemSO.Category.Companion)
                     {
                         crafting.transform.GetComponent<PlayerTrail>().GetCompanion(usedItem).MoveTo(currentEntityReference.transform.position);
                     }

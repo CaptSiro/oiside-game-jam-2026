@@ -186,28 +186,35 @@ namespace Environment.EntityCombat
 
             currentChargeAttack = attack;
             yield return new WaitForSeconds(0.5f);
-            
-            rb2d.constraints = RigidbodyConstraints2D.FreezeRotation;
-            Vector2 direction = playerRef.transform.position - transform.position;
-            rb2d.linearVelocity = direction.normalized * attack.speed;
-            isCharging = true;
 
-            if (attack.objectInTrail != null)
+            int bouncesSoFar = 0;
+            while (bouncesSoFar <= attack.numberOfBounces)
             {
-                StartCoroutine(SpawnTrail(attack.objectInTrail, attack.speed));
-            }
+                rb2d.constraints = RigidbodyConstraints2D.FreezeRotation;
+                Vector2 direction = playerRef.transform.position - transform.position;
+                rb2d.linearVelocity = direction.normalized * attack.speed;
+                isCharging = true;
+
+                if (attack.objectInTrail != null)
+                {
+                    StartCoroutine(SpawnTrail(attack.objectInTrail, attack.speed));
+                }
             
-            if (attack.maxDistance > 0)
-            {
-                yield return new WaitForSeconds(attack.maxDistance / attack.speed);
-                rb2d.linearVelocity = Vector2.zero;
-                isCharging = false;
-                rb2d.constraints = RigidbodyConstraints2D.FreezeAll;
+                if (attack.maxDistance > 0)
+                {
+                    yield return new WaitForSeconds(attack.maxDistance / attack.speed);
+                    rb2d.linearVelocity = Vector2.zero;
+                    isCharging = false;
+                    rb2d.constraints = RigidbodyConstraints2D.FreezeAll;
+                }
+                else
+                {
+                    yield return new WaitWhile(() => isCharging);
+                }
+
+                bouncesSoFar++;
             }
-            else
-            {
-                yield return new WaitWhile(() => isCharging);
-            }
+
             
         }
 
@@ -233,7 +240,6 @@ namespace Environment.EntityCombat
         private void CancelCharge()
         {
             if(!isCharging)return;
-            
             isCharging = false;
             rb2d.linearVelocity = Vector2.zero;
             rb2d.constraints = RigidbodyConstraints2D.FreezeAll;

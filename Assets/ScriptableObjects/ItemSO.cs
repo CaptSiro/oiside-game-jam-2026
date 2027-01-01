@@ -27,6 +27,7 @@ namespace ScriptableObjects
         Fuse,
         Fireman,
         Mirek,
+        Steamed_greens,
     }
 
     public static class ItemTypeExtensions

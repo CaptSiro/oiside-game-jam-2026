@@ -1482,6 +1482,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 584287547187264577, guid: 35bd5f12d4a14294bbfd03ba06865de1, type: 3}
+      propertyPath: UnlockedItems.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 584287547187264577, guid: 35bd5f12d4a14294bbfd03ba06865de1, type: 3}
+      propertyPath: 'UnlockedItems.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: cc6e8da0cb95f6e4285df9dca0db4d6b, type: 2}
     - target: {fileID: 623958031736802496, guid: 35bd5f12d4a14294bbfd03ba06865de1, type: 3}
       propertyPath: m_sharedMaterial
       value: 
@@ -2105,6 +2113,7 @@ MonoBehaviour:
   UnlockedItems: []
   UnlockedInformation: []
   UnlockedCompanions: []
+  RemovedCompanions: []
 --- !u!4 &877396283
 Transform:
   m_ObjectHideFlags: 0
@@ -12276,7 +12285,7 @@ TilemapRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -2
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -14389,13 +14398,49 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 149656898}
     m_Modifications:
+    - target: {fileID: 2298776953295805730, guid: 32e71c3edf2c1ba43a3c181da867bb28, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2298776953295805730, guid: 32e71c3edf2c1ba43a3c181da867bb28, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -52770049, guid: 671f1e2c8dcb57b4e9e216a8402004f9, type: 3}
+    - target: {fileID: 2298776953295805730, guid: 32e71c3edf2c1ba43a3c181da867bb28, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2298776953295805730, guid: 32e71c3edf2c1ba43a3c181da867bb28, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2298776953295805730, guid: 32e71c3edf2c1ba43a3c181da867bb28, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2298776953295805730, guid: 32e71c3edf2c1ba43a3c181da867bb28, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2298776953295805730, guid: 32e71c3edf2c1ba43a3c181da867bb28, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4744611597177310728, guid: 32e71c3edf2c1ba43a3c181da867bb28, type: 3}
+      propertyPath: 'openSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: -52770049, guid: 671f1e2c8dcb57b4e9e216a8402004f9, type: 3}
+    - target: {fileID: 4744611597177310728, guid: 32e71c3edf2c1ba43a3c181da867bb28, type: 3}
+      propertyPath: 'closedSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1996299084935788339, guid: 671f1e2c8dcb57b4e9e216a8402004f9, type: 3}
     - target: {fileID: 5993966493559879065, guid: 32e71c3edf2c1ba43a3c181da867bb28, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.334222
+      value: 14.368
       objectReference: {fileID: 0}
     - target: {fileID: 5993966493559879065, guid: 32e71c3edf2c1ba43a3c181da867bb28, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.904215
+      value: 4.811
       objectReference: {fileID: 0}
     - target: {fileID: 5993966493559879065, guid: 32e71c3edf2c1ba43a3c181da867bb28, type: 3}
       propertyPath: m_LocalPosition.z

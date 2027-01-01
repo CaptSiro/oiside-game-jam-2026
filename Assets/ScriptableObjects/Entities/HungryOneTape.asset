@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.EntitySO
   combatMusic: {fileID: 0}
   entityName: Experiment logs
-  sprites: []
-  initialLine: you/A tape, what could be on it?/#/Feeding notes. Eleven refuses raw greens. It associates them with the needles. Paste only. Steamed. Never, NEVER, anything warm and moving.
+  sprites:
+  - {fileID: -3088093399684064458, guid: 0fd630251606c7348b2085cd48f19212, type: 3}
+  initialLine: you/A tape, what could be on it?/#/Feeding notes|Eleven refuses raw greens. It associates them with the needles. Paste only. Steamed. Never, NEVER, anything warm and moving.
   itemActions: []
   categoryActions: []
   health: 0

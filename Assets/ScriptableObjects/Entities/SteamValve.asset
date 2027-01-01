@@ -34,7 +34,7 @@ MonoBehaviour:
     - actionType: 10
       resource:
       - {fileID: 7091566475817151718, guid: bf113662d9251304bb5012f545fcf0d5, type: 3}
-      parameter: 0
+      parameter: 1
       text: 
     - actionType: 4
       resource: []
