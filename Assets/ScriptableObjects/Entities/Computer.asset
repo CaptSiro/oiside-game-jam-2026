@@ -44,6 +44,34 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 73d0d3c713e65d541b0d1d2665752bf8, type: 2}
       parameter: 0
       text: 
+  - itemSO: {fileID: 11400000, guid: a48747a13bc985a4dac7a456f26c8ed2, type: 2}
+    actions:
+    - actionType: 1
+      resource:
+      - {fileID: -2880793632816201289, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -1928200300737814378, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -1417400593713708136, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -4234159622298737130, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: 8648726954729752633, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -8005984628153883616, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -2880793632816201289, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -3334455670416319352, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: 3752207423680860611, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -2128196322386198037, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -8187445071196928378, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -4546924752322410101, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: 7026199070130013610, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -8950467817338105731, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -2880793632816201289, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -6334474631638360358, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -556360264089270386, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      - {fileID: -1273739156249392808, guid: ed9ec7002ef400e4f8bf153b13c8c2b5, type: 3}
+      parameter: 0
+      text: 
+    - actionType: 6
+      resource: []
+      parameter: 0
+      text: you/Its short circuiting it seems,
   categoryActions: []
   health: 0
   delayBetweenAttacks: 0

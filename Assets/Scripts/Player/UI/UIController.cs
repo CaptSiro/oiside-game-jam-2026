@@ -14,6 +14,7 @@ namespace Player.UI
         [SerializeField] private UIWindow[] UIWindows;
         [SerializeField] private GameObject endScreen, pauseScreen;
         [SerializeField] private TitleScreen titleScreen;
+        [SerializeField] private GameObject deathScreen;
         
         [SerializeField] private HealthBar healthBar, playerHealthBar;
 
@@ -82,6 +83,11 @@ namespace Player.UI
         public void HideTitleScreen()
         {
             titleScreen.gameObject.SetActive(false);
+        }
+
+        public void ShowDeathScreen(bool show)
+        {
+            deathScreen.SetActive(show);
         }
 
         public void MainMenu()

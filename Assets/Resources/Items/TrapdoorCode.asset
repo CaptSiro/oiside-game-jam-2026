@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.ItemSO
   itemType: 14
   canBeCrafted: 0
-  categories: 
+  categories: 04000000i
   sourceObject1: 14
   sourceObject2: 14
+  touchSound: {fileID: 0}
+  touchVolume: 1

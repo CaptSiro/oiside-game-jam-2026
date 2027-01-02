@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ScriptableObjects;
 using UnityEngine;
 
 namespace Environment.Follower
@@ -16,7 +17,20 @@ namespace Environment.Follower
 
         [Tooltip("How much path (in world units) is remembered. Must be longer than the distance of the last follower.")]
         [SerializeField] private float maxLength = 20f;
+        
+        Dictionary<ItemSO, PlayerFollower> companions = new Dictionary<ItemSO, PlayerFollower>();
 
+        public void AddCompanion(ItemSO item, PlayerFollower companion)
+        {
+            companions.Add(item, companion);
+        }
+
+        public PlayerFollower GetCompanion(ItemSO item)
+        {
+            return companions[item];
+        }
+        
+        
         // points[0] is the player's current position, later points are older.
         private readonly List<Vector2> points = new List<Vector2>();
 

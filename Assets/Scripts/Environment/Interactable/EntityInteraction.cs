@@ -22,6 +22,7 @@ namespace Environment.Interactable
         private int EntityAnimationIndex = 0;
         private Coroutine animationCoroutine;
 
+        
         private void Awake()
         {
             entity = Instantiate(entity);

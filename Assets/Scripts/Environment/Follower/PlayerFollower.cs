@@ -2,8 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using Environment.Interactable;
 using Player;
+using ScriptableObjects;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 namespace Environment.Follower
 {
@@ -57,6 +59,9 @@ namespace Environment.Follower
         [Tooltip("Played while standing. Leave empty to use the sprite the NPC had when it started following.")]
         [SerializeField] private Sprite[] idleSprites;
 
+
+        [SerializeField] private ItemSO companionItem; 
+
         // [Tooltip("Tick if the sprites are drawn facing right; they get flipped when walking left. Untick if they face left.")]
         // [SerializeField] private bool spritesFaceRight = true;
 
@@ -64,8 +69,11 @@ namespace Environment.Follower
         [Tooltip("E.g. unlock the companion pseudo-item (\"Fireman\", \"Mirek\") in the crafting book.")]
         public UnityEvent onStartFollowing;
         public UnityEvent onStopFollowing;
-
+        
+        
+        
         private PlayerTrail trail;
+        private PlayerMainScript playerRef;
         private SpriteRenderer spriteRenderer;
         private EntityInteraction entityInteraction;
         private Rigidbody2D rb;
@@ -102,17 +110,22 @@ namespace Environment.Follower
         {
             if (IsFollowing) return;
 
+            transform.SetParent(null);
+            DontDestroyOnLoad(gameObject);
+            
             if (trail == null)
             {
-                var player = FindAnyObjectByType<PlayerMainScript>();
-                if (player == null)
+                playerRef = FindAnyObjectByType<PlayerMainScript>();
+                if (playerRef == null)
                 {
                     Debug.LogWarning($"{name}: PlayerFollower found no player (PlayerMainScript) in the scene.", this);
                     return;
                 }
 
-                trail = player.GetComponent<PlayerTrail>();
-                if (trail == null) trail = player.gameObject.AddComponent<PlayerTrail>();
+                trail = playerRef.GetComponent<PlayerTrail>();
+                if (trail == null) trail = playerRef.gameObject.AddComponent<PlayerTrail>();
+                trail.AddCompanion(companionItem, this);
+                playerRef.GetScript<Crafting>().UnlockNewItem(companionItem);
             }
 
             IsFollowing = true;
@@ -133,6 +146,9 @@ namespace Environment.Follower
         {
             if (!IsFollowing) return;
 
+            SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
+            playerRef.GetScript<Crafting>().RemoveCompanion(companionItem);
+            
             IsFollowing = false;
             activeFollowers.Remove(this);
 
@@ -157,14 +173,9 @@ namespace Environment.Follower
             MoveTo(target);
         }
 
-        private void Update()
-        {
-            if (rb == null) Follow(Time.deltaTime);
-        }
-
         private void FixedUpdate()
         {
-            if (rb != null) Follow(Time.fixedDeltaTime);
+            Follow(Time.fixedDeltaTime);
         }
 
         private void Follow(float deltaTime)
@@ -204,7 +215,7 @@ namespace Environment.Follower
             return trail.TryPointBehind(followDistance * place, out target);
         }
 
-        private void MoveTo(Vector2 position)
+        public void MoveTo(Vector2 position)
         {
             if (rb != null) rb.MovePosition(position);
             else transform.position = new Vector3(position.x, position.y, transform.position.z);

@@ -36,7 +36,6 @@ namespace Player
             {
                 scripts[i].SetPlayerMainScript(this);
             }
-            DontDestroyOnLoad(gameObject);
         }
 
         public T GetScript<T>() where T : PlayerBaseClass

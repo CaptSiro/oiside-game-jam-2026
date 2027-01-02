@@ -25,6 +25,11 @@ MonoBehaviour:
       - {fileID: 1585408912, guid: 9068970cffe321a4ea599feaa1149e62, type: 3}
       parameter: 0
       text: 
+    - actionType: 10
+      resource:
+      - {fileID: -692277123625908073, guid: f5491e85b086c5e42b2144fb4def893c, type: 3}
+      parameter: 0
+      text: 
     - actionType: 4
       resource: []
       parameter: 0

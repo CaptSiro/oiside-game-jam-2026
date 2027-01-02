@@ -40,6 +40,11 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 4f9c406b166cc9a4296d5abf8b6ad3c7, type: 2}
       parameter: 0
       text: 
+    - actionType: 4
+      resource:
+      - {fileID: 11400000, guid: 4f9c406b166cc9a4296d5abf8b6ad3c7, type: 2}
+      parameter: 0
+      text: 
   categoryActions:
   - itemCategory: 3
     actions:

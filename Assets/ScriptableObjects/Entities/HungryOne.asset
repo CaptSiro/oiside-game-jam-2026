@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf311786c0a6924478b15c79d5cefbc6, type: 3}
+  m_Name: HungryOne
+  m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.EntitySO
+  combatMusic: {fileID: 0}
+  entityName: A subject
+  sprites:
+  - {fileID: 1432479553095112303, guid: fb3cad22c5c7d03459f827477e557140, type: 3}
+  initialLine: you/What is that thing?/you/Its eating something.
+  itemActions:
+  - itemSO: {fileID: 11400000, guid: cc6e8da0cb95f6e4285df9dca0db4d6b, type: 2}
+    actions:
+    - actionType: 5
+      resource: []
+      parameter: 0
+      text: you/It didnt like that.
+  - itemSO: {fileID: 11400000, guid: b7c1facaccd52fe42af45c1acf687847, type: 2}
+    actions:
+    - actionType: 6
+      resource: []
+      parameter: 0
+      text: Mirek/I think that is number eleven. I saw some notes in my cabinet.
+    - actionType: 3
+      resource: []
+      parameter: 0
+      text: Subject eleven
+  - itemSO: {fileID: 11400000, guid: 7c3d85ac5bdaad943804d8d403608460, type: 2}
+    actions:
+    - actionType: 6
+      resource: []
+      parameter: 0
+      text: $/hmmahhm hmamh
+    - actionType: 4
+      resource: []
+      parameter: 0
+      text: 
+  categoryActions:
+  - itemCategory: 3
+    actions:
+    - actionType: 5
+      resource: []
+      parameter: 0
+      text: you/It didnt like that.
+  health: 100
+  delayBetweenAttacks: 0
+  attacksLimit: -1
+  attacks:
+  - rid: 6185021218769338449
+  - rid: 6185021218769338450
+  startCombatEvent: {fileID: 0}
+  endCombatEvent: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: 6185021218769338449
+      type: {class: EntitySO/ChargeAttack, ns: ScriptableObjects, asm: Assembly-CSharp}
+      data:
+        speed: 10
+        damage: 15
+        numberOfBounces: 0
+        maxDistance: -1
+        isGuided: 0
+        objectInTrail: {fileID: 0}
+    - rid: 6185021218769338450
+      type: {class: EntitySO/ChargeAttack, ns: ScriptableObjects, asm: Assembly-CSharp}
+      data:
+        speed: 7.5
+        damage: 10
+        numberOfBounces: 2
+        maxDistance: -1
+        isGuided: 0
+        objectInTrail: {fileID: 0}

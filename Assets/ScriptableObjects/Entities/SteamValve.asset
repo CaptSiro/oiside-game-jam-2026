@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf311786c0a6924478b15c79d5cefbc6, type: 3}
+  m_Name: SteamValve
+  m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.EntitySO
+  combatMusic: {fileID: 0}
+  entityName: Steam piping
+  sprites:
+  - {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  initialLine: You/It seems to have burst.
+  itemActions:
+  - itemSO: {fileID: 11400000, guid: 231520c796a153b42b8b2ef18b459337, type: 2}
+    actions:
+    - actionType: 4
+      resource: []
+      parameter: 0
+      text: 
+    - actionType: 7
+      resource:
+      - {fileID: 11400000, guid: f22a262851e2309409bbe692d2adcf77, type: 2}
+      parameter: 0
+      text: 
+  - itemSO: {fileID: 11400000, guid: 348818635b6b12d4682683b23e931ac5, type: 2}
+    actions:
+    - actionType: 10
+      resource:
+      - {fileID: 7091566475817151718, guid: bf113662d9251304bb5012f545fcf0d5, type: 3}
+      parameter: 1
+      text: 
+    - actionType: 4
+      resource: []
+      parameter: 0
+      text: 
+    - actionType: 11
+      resource: []
+      parameter: 0
+      text: 
+    - actionType: 7
+      resource:
+      - {fileID: 11400000, guid: f22a262851e2309409bbe692d2adcf77, type: 2}
+      parameter: 0
+      text: 
+  - itemSO: {fileID: 11400000, guid: b7c1facaccd52fe42af45c1acf687847, type: 2}
+    actions:
+    - actionType: 6
+      resource: []
+      parameter: 0
+      text: Mirek/What do you want me to do with that? It would kill me.
+  categoryActions: []
+  health: 0
+  delayBetweenAttacks: 0
+  attacksLimit: -1
+  attacks: []
+  startCombatEvent: {fileID: 0}
+  endCombatEvent: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []

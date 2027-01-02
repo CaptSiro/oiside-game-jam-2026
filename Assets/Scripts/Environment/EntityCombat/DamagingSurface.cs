@@ -1,6 +1,9 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using Player;
 using UnityEngine;
+using Random = Unity.Mathematics.Random;
 
 namespace Environment.EntityCombat
 {
@@ -8,9 +11,9 @@ namespace Environment.EntityCombat
     {
         [SerializeField] private float damage;
         [SerializeField] private bool damageScalesWithSpeed;
-
         
         private PlayerHealthBar playerHealthBar;
+
         private void OnCollisionEnter2D(Collision2D other)
         {
             if (other.gameObject.layer == LayerMask.NameToLayer("Player"))

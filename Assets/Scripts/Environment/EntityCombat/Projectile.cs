@@ -78,6 +78,7 @@ namespace Environment.EntityCombat
             EntityCombatScript entityCombatScript = other.transform.GetComponent<EntityCombatScript>();
             if (entityCombatScript != null)
             {
+                Debug.Log("damage entity " + gameObject.layer + " " + other.gameObject.layer);
                 entityCombatScript.TakeDamage(projectileSO.damage);
                 Destroy(gameObject);
             }

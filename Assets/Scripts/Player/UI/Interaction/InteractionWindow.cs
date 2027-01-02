@@ -4,6 +4,7 @@ using System.Collections;
 using System.Linq;
 using Environment.Interactable;
 using Environment;
+using Environment.Follower;
 using ScriptableObjects;
 using TMPro;
 using UnityEngine;
@@ -21,7 +22,7 @@ namespace Player.UI.Interaction
         [SerializeField] private CraftingBook craftingBook;
         [SerializeField] private Crafting crafting;
         [SerializeField] private UIController uIController;
-        [SerializeField] private Image displayImage, playerImage;
+        [SerializeField] private Image displayImage, playerImage, secondarySprite;
         [SerializeField] private TextMeshProUGUI entityNameText, dialogueText, dialogSource, interactionText;
         [SerializeField] private GameObject KilledScreen, restartButton, leaveButton;
         [SerializeField] private Sprite[] killedPlayerSprites;
@@ -54,6 +55,7 @@ namespace Player.UI.Interaction
             interactionText.text = "";
             EntityAnimationIndex = 0;
             currentEntity = entity;
+            secondarySprite.gameObject.SetActive(false);
             displayImage.sprite = entity.sprites[0];
             Vector2 displaySize = entity.sprites[0].rect.size * 16;
             if (displaySize.x > displaySize.y)
@@ -115,7 +117,11 @@ namespace Player.UI.Interaction
                 {
                     foreach (var ac in t.actions)
                     {
-                        HandleAction(ac);
+                        HandleAction(ac, usedItem);
+                    }
+                    if (usedItem.categories.Length > 0 && usedItem.categories[0] == ItemSO.Category.Companion)
+                    {
+                        crafting.transform.GetComponent<PlayerTrail>().GetCompanion(usedItem).MoveTo(currentEntityReference.transform.position);
                     }
                     return;
                 }
@@ -127,14 +133,16 @@ namespace Player.UI.Interaction
                 {
                     foreach (var ac in t1.actions)
                     {
-                        HandleAction(ac);
+                        HandleAction(ac, usedItem);
                     }
                     return;
                 }
             }
+
+
         }
 
-        private void HandleAction(EntitySO.Action actions)
+        private void HandleAction(EntitySO.Action actions, ItemSO item)
         {
             switch (actions.actionType)
             {
@@ -197,6 +205,40 @@ namespace Player.UI.Interaction
                     if (fireAudio != null)
                     {
                         fireAudio.Extinguish();
+                    }
+                    break;
+                
+                case EntitySO.ActionType.StartFollowing:
+                    PlayerFollower follower = currentEntityReference.GetComponent<PlayerFollower>();
+                    if (follower != null)
+                    {
+                        follower.StartFollowing();
+                        craftingBook.UpdateUI();
+                    }
+                    break;
+                
+                case EntitySO.ActionType.AddSecondSprite:
+                    secondarySprite.gameObject.SetActive(true);
+                    secondarySprite.sprite = actions.resource[0] as Sprite;
+                    if (actions.parameter > 0)
+                    {
+                        secondarySprite.transform.SetSiblingIndex(displayImage.rectTransform.GetSiblingIndex() + 1);
+                    }
+                    else
+                    {
+                        secondarySprite.transform.SetSiblingIndex(displayImage.rectTransform.GetSiblingIndex() - 1);
+                    }
+                    break;
+                
+                case EntitySO.ActionType.StopFollowing:
+                    if (item.categories[0] == ItemSO.Category.Companion)
+                    {
+                        follower = crafting.transform.GetComponent<PlayerTrail>().GetCompanion(item);
+                        if (follower != null)
+                        {
+                            follower.StopFollowing();
+                            craftingBook.UpdateUI();
+                        }
                     }
                     break;
             }
