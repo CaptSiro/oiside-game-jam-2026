@@ -113,6 +113,10 @@ namespace Player
                     case Interactable.InteractableTypeEnum.Clue:
                         ClueInteract();
                         break;
+                    
+                    case Interactable.InteractableTypeEnum.CombatMechanic:
+                        
+                        break;
                 }
             }
         }
@@ -141,6 +145,11 @@ namespace Player
             intWin.SetEntity(((EntityInteraction)interactionObject).Entity, (EntityInteraction)interactionObject);
             intWin.SetToClue();
             Destroy(interactionObject.gameObject);
+        }
+
+        private void CombatMechanic()
+        {
+            ((CombatInteractable)interactionObject).InvokeEvent();
         }
     }
     

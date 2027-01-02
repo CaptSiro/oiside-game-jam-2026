@@ -15,7 +15,7 @@ MonoBehaviour:
   combatMusic: {fileID: 0}
   entityName: Steam piping
   sprites:
-  - {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 21300000, guid: 4b522e0dfe8224c43990224e7094ce79, type: 3}
   initialLine: You/It seems to have burst.
   itemActions:
   - itemSO: {fileID: 11400000, guid: 231520c796a153b42b8b2ef18b459337, type: 2}

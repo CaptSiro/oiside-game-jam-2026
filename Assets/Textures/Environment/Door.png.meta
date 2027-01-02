@@ -184,8 +184,8 @@ TextureImporter:
       name: Door_3
       rect:
         serializedVersion: 2
-        x: 0
-        y: 16
+        x: 48
+        y: 32
         width: 16
         height: 16
       alignment: 0
@@ -206,7 +206,7 @@ TextureImporter:
       name: Door_4
       rect:
         serializedVersion: 2
-        x: 16
+        x: 0
         y: 16
         width: 16
         height: 16
@@ -228,7 +228,7 @@ TextureImporter:
       name: Door_5
       rect:
         serializedVersion: 2
-        x: 32
+        x: 16
         y: 16
         width: 16
         height: 16
@@ -250,8 +250,8 @@ TextureImporter:
       name: Door_6
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 32
+        y: 16
         width: 16
         height: 16
       alignment: 0
@@ -264,6 +264,94 @@ TextureImporter:
       bones: []
       spriteID: 01a47d2d7258115419fd8359b153e13c
       internalID: -1373429047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Door_7
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4e5b1dcbf57bb043ac7278741174b02
+      internalID: 182193743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Door_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0af483ebdbf891744a5a78e2c085b8b1
+      internalID: 1382152373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Door_9
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07c6e7bca9a3188498b05fe2adb56870
+      internalID: 1277295605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Door_10
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3703ed8a4fad59f46bb76631f772ac32
+      internalID: -832539326
       vertices: []
       indices: 
       edges: []
@@ -286,11 +374,15 @@ TextureImporter:
     nameFileIdTable:
       Door_0: 5213229242370633579
       Door_1: -1437283734
+      Door_10: -832539326
       Door_2: -1315287880
       Door_3: 1156730753
       Door_4: 727659884
       Door_5: -1885122432
       Door_6: -1373429047
+      Door_7: 182193743
+      Door_8: 1382152373
+      Door_9: 1277295605
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

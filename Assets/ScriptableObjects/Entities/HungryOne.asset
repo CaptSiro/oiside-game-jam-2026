@@ -15,7 +15,7 @@ MonoBehaviour:
   combatMusic: {fileID: 0}
   entityName: A subject
   sprites:
-  - {fileID: 1432479553095112303, guid: fb3cad22c5c7d03459f827477e557140, type: 3}
+  - {fileID: -6004712747196055793, guid: b8779f89a4799454dbf16e16874af23f, type: 3}
   initialLine: you/What is that thing?/you/Its eating something.
   itemActions:
   - itemSO: {fileID: 11400000, guid: cc6e8da0cb95f6e4285df9dca0db4d6b, type: 2}
@@ -24,6 +24,11 @@ MonoBehaviour:
       resource: []
       parameter: 0
       text: you/It didnt like that.
+    - actionType: 1
+      resource:
+      - {fileID: 3325871333598561231, guid: b8779f89a4799454dbf16e16874af23f, type: 3}
+      parameter: 0
+      text: 
   - itemSO: {fileID: 11400000, guid: b7c1facaccd52fe42af45c1acf687847, type: 2}
     actions:
     - actionType: 6
@@ -44,6 +49,14 @@ MonoBehaviour:
       resource: []
       parameter: 0
       text: 
+    - actionType: 1
+      resource:
+      - {fileID: 366812638942825406, guid: b8779f89a4799454dbf16e16874af23f, type: 3}
+      - {fileID: 6172776068515764447, guid: b8779f89a4799454dbf16e16874af23f, type: 3}
+      - {fileID: 4536161048998325515, guid: b8779f89a4799454dbf16e16874af23f, type: 3}
+      - {fileID: 321738550513600532, guid: b8779f89a4799454dbf16e16874af23f, type: 3}
+      parameter: 0
+      text: 
   categoryActions:
   - itemCategory: 3
     actions:
@@ -51,6 +64,11 @@ MonoBehaviour:
       resource: []
       parameter: 0
       text: you/It didnt like that.
+    - actionType: 1
+      resource:
+      - {fileID: 3325871333598561231, guid: b8779f89a4799454dbf16e16874af23f, type: 3}
+      parameter: 0
+      text: 
   health: 100
   delayBetweenAttacks: 0
   attacksLimit: -1

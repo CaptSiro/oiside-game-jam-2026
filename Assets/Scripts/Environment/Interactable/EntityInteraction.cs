@@ -74,7 +74,9 @@ namespace Environment.Interactable
 
         public void StartCombat(PlayerMainScript playerRef)
         {
-            EntityCombatScript ECS = transform.AddComponent<EntityCombatScript>();
+            EntityCombatScript ECS = transform.GetComponent<EntityCombatScript>();
+            if(ECS == null)
+                ECS = transform.AddComponent<EntityCombatScript>();
             ECS.StartCombat(entity, playerRef, this);
             combatCollider.enabled = true;
         }

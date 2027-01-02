@@ -15,14 +15,14 @@ MonoBehaviour:
   combatMusic: {fileID: 0}
   entityName: Staff room door
   sprites:
-  - {fileID: -1437283734, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
+  - {fileID: 1277295605, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
   initialLine: You/Staff room door, someone has to have a key for that.
   itemActions:
   - itemSO: {fileID: 11400000, guid: b7c1facaccd52fe42af45c1acf687847, type: 2}
     actions:
     - actionType: 1
       resource:
-      - {fileID: 1156730753, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
+      - {fileID: -832539326, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
       parameter: 0
       text: 
     - actionType: 4
@@ -31,12 +31,7 @@ MonoBehaviour:
       text: 
   - itemSO: {fileID: 11400000, guid: 348818635b6b12d4682683b23e931ac5, type: 2}
     actions:
-    - actionType: 1
-      resource:
-      - {fileID: 1156730753, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
-      parameter: 0
-      text: 
-    - actionType: 4
+    - actionType: 0
       resource: []
       parameter: 0
       text: 

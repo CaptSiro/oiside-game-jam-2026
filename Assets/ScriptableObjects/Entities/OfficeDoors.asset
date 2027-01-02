@@ -27,7 +27,7 @@ MonoBehaviour:
     actions:
     - actionType: 1
       resource:
-      - {fileID: -1437283734, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
+      - {fileID: 1156730753, guid: c051a18162afcee4dba1354ecb0f0d0d, type: 3}
       parameter: 0
       text: 
     - actionType: 4

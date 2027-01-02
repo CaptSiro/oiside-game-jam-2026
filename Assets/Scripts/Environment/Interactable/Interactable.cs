@@ -10,7 +10,8 @@ namespace Environment.Interactable
             NPC,
             Puzzle,
             BookPickUp,
-            Clue
+            Clue,
+            CombatMechanic
         }
 
         [SerializeField] protected InteractableTypeEnum interactableType;
